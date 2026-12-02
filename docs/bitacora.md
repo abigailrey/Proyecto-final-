@@ -185,6 +185,10 @@ Acuerdos iniciales:
     segunda, sin errores.
   - `python -m py_compile` pasó para `processor.py`, `http_client.py`, el mock y
     el generador del workflow.
+  - Se agregó `tests/test_processor.py` con 15 pruebas automáticas de validación,
+    persistencia, reintento y errores; todas pasan con `unittest`.
+  - Se guardaron evidencias de entorno, de una respuesta real del Webhook, de la
+    corrida sin reenvío y de las pruebas automáticas en `docs/evidencias/`.
 - **Decisiones y motivos:**
   - Se versiona `config_prueba.json` porque solo apunta al Webhook falso y no
     contiene claves; permite repetir las pruebas técnicas sin editar archivos.

@@ -1,0 +1,23 @@
+# Verificación de entorno — 2026-12-02
+
+## Versiones
+Docker version 29.10.1, build c48360f
+Docker Compose version v5.8.1
+
+## Contenedor
+NAME                     IMAGE                            COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+centro-horizonte-n8n-1   docker.n8n.io/n8nio/n8n:2.46.5   "tini -- /docker-ent…"   n8n       44 minutes ago   Up 13 minutes (healthy)   127.0.0.1:5678->5678/tcp
+
+## Versión de n8n
+2.46.5
+
+## Documentación montada (solo lectura)
+-rwxrwxrwx    1 root     root          3020 Dec  1 18:46 /files/knowledge/knowledge_base.md
+
+## Healthcheck
+{"status":"ok"}
+
+## Prueba de solo lectura
+$ MSYS_NO_PATHCONV=1 docker compose exec -T n8n sh -c 'touch /files/knowledge/prueba_ro'
+touch: /files/knowledge/prueba_ro: Read-only file system
+Resultado: el montaje rechaza escrituras (Read-only file system).

@@ -137,6 +137,12 @@ consultas del starter:
 ## Pruebas
 
 - Registro completo con resultados reales: [`docs/pruebas.md`](docs/pruebas.md).
+- Pruebas automáticas del procesador (sin Docker ni Gemini):
+
+```text
+python -m unittest discover -s tests -p "test_*.py"
+```
+
 - Prueba rápida del workflow publicado:
 
 ```text
@@ -171,7 +177,7 @@ workflow.json           workflow exportado con el prompt embebido
 knowledge/              base documental institucional
 inbox/                  doce consultas del starter
 inbox_extra/            casos propios de prueba
-tests/                  webhook falso, fixtures y prueba del workflow
+tests/                  webhook falso, fixtures, pruebas automáticas y del workflow
 tools/                  prompt editable y generador del workflow
 docs/                   diseño, bitácora, pruebas y evidencias
 presentacion/           guion de la demostración
@@ -194,5 +200,6 @@ presentacion/           guion de la demostración
 - [Diseño](docs/diseno.md)
 - [Bitácora](docs/bitacora.md)
 - [Pruebas](docs/pruebas.md)
+- [Revisión del equipo](docs/revision-equipo.md)
 - [Presentación](presentacion/README.md)
 - [Especificación técnica del starter](especificacion_tecnica.md)

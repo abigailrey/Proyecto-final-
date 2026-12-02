@@ -1,0 +1,20 @@
+test_estado_con_forma_invalida (test_processor.PruebasEstado.test_estado_con_forma_invalida) ... ok
+test_estado_corrupto_no_se_modifica (test_processor.PruebasEstado.test_estado_corrupto_no_se_modifica) ... ok
+test_estado_inexistente (test_processor.PruebasEstado.test_estado_inexistente) ... ok
+test_guardar_es_atomico_y_legible (test_processor.PruebasEstado.test_guardar_es_atomico_y_legible) ... ok
+test_listar_ordenado_y_leer_utf8 (test_processor.PruebasInbox.test_listar_ordenado_y_leer_utf8) ... ok
+test_consulta_vacia_no_llama (test_processor.PruebasProcesar.test_consulta_vacia_no_llama) ... ok
+test_contrato_roto_queda_en_error (test_processor.PruebasProcesar.test_contrato_roto_queda_en_error) ... ok
+test_fallo_webhook_queda_en_error (test_processor.PruebasProcesar.test_fallo_webhook_queda_en_error) ... ok
+test_main_aborta_con_estado_corrupto (test_processor.PruebasProcesar.test_main_aborta_con_estado_corrupto) ... ok
+test_omite_finalizadas_sin_llamar (test_processor.PruebasProcesar.test_omite_finalizadas_sin_llamar) ... ok
+test_reintenta_error_y_limpia_attempts (test_processor.PruebasProcesar.test_reintenta_error_y_limpia_attempts) ... ok
+test_resuelve_y_persiste (test_processor.PruebasProcesar.test_resuelve_y_persiste) ... ok
+test_incumplimientos (test_processor.PruebasValidacion.test_incumplimientos) ... ok
+test_needs_review_valido_sin_fuentes (test_processor.PruebasValidacion.test_needs_review_valido_sin_fuentes) ... ok
+test_resolved_valido (test_processor.PruebasValidacion.test_resolved_valido) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.041s
+
+OK

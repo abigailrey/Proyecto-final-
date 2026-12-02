@@ -19,6 +19,7 @@ Comandos usados:
 docker compose up -d --wait
 python tests/probar_webhook.py
 python processor.py
+python -m unittest discover -s tests -p "test_*.py"
 ```
 
 Para repetir las pruebas técnicas sin n8n:
@@ -27,6 +28,16 @@ Para repetir las pruebas técnicas sin n8n:
 python tests/mock_webhook.py --port 18765 --mode ok
 python processor.py --config config_prueba.json
 ```
+
+Evidencias guardadas en `docs/evidencias/`:
+
+- `verificacion_entorno.txt`: versiones, contenedor, healthcheck y montaje de
+  solo lectura.
+- `prueba_webhook_evidencia_006.txt`: respuesta real del Webhook y contrato
+  cumplido.
+- `corrida_sin_reenvio.txt`: segunda corrida con 12 consultas omitidas.
+- `estado_linea_base.json` y `estado_final.json`: estados comparados antes y
+  después de la mejora.
 
 ## A. Comprobaciones técnicas del procesador (mock)
 
@@ -50,6 +61,13 @@ El validador `validar_respuesta` también se probó con `category` como lista,
 `status` como objeto, `sources` con elementos que no son texto, `sources` que no
 es lista, `id` numérico y `needs_review` sin motivo: todos se informan como
 incumplimientos, sin excepciones no controladas.
+
+Además, `tests/test_processor.py` automatiza 15 pruebas con `unittest` y
+`unittest.mock`: validación del contrato, estado corrupto sin sobrescritura,
+escritura atómica, orden y lectura UTF-8 del inbox, omisión de finalizadas,
+reintento de `error`, contrato roto, consulta vacía, fallo del Webhook y salida
+con código 2 ante un estado corrupto. Resultado: **15 pruebas OK**; la salida
+está en `docs/evidencias/pruebas_automaticas.txt`.
 
 ## B. Normalizador del workflow (offline, sin Gemini)
 

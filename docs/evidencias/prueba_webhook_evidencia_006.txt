@@ -1,0 +1,16 @@
+POST http://127.0.0.1:5678/webhook/consultas
+Consulta (evidencia_006): ¿Cómo puedo contactar al área administrativa?
+
+Respuesta:
+{
+  "id": "evidencia_006",
+  "category": "institucion",
+  "status": "resolved",
+  "answer": "La atención administrativa del Centro Horizonte se realiza exclusivamente por correo electrónico a consultas@centrohorizonte.example.",
+  "reason": null,
+  "sources": [
+    "institucion"
+  ]
+}
+
+El contrato se cumple.
