@@ -1,0 +1,13 @@
+.env
+.env.*
+config.json
+data/*.json
+data/*.tmp
+!data/.gitkeep
+*.pyc
+__pycache__/
+.venv/
+apikey*
+*.key
+credentials*.json
+database.sqlite*

@@ -1,0 +1,127 @@
+{
+  "consulta_001": {
+    "answer": "No, el curso Programación Inicial no requiere conocimientos previos de programación.",
+    "category": "cursos",
+    "reason": null,
+    "sources": [
+      "cursos"
+    ],
+    "status": "resolved",
+    "updated_at": "2026-12-02T18:17:10+00:00"
+  },
+  "consulta_002": {
+    "answer": "El próximo grupo de Programación Inicial comienza el 9 de marzo de 2027 y se reúne los martes y jueves de 19:00 a 21:00, hora de Uruguay.",
+    "category": "calendario",
+    "reason": null,
+    "sources": [
+      "calendario"
+    ],
+    "status": "resolved",
+    "updated_at": "2026-12-02T18:17:11+00:00"
+  },
+  "consulta_003": {
+    "answer": "Para inscribirse se requiere tener al menos 16 años, informar una dirección de correo y completar los datos solicitados en el formulario electrónico.",
+    "category": "inscripciones",
+    "reason": null,
+    "sources": [
+      "inscripciones"
+    ],
+    "status": "resolved",
+    "updated_at": "2026-12-02T18:17:12+00:00"
+  },
+  "consulta_004": {
+    "answer": "Programación Inicial es gratuito.",
+    "category": "cursos",
+    "reason": null,
+    "sources": [
+      "cursos"
+    ],
+    "status": "resolved",
+    "updated_at": "2026-12-02T18:17:13+00:00"
+  },
+  "consulta_005": {
+    "answer": "Los estudiantes que completan al menos el 80% de las actividades obligatorias y entregan el proyecto final reciben una constancia digital de participación en formato PDF, la cual se envía dentro de las dos semanas siguientes a la finalización del curso.",
+    "category": "certificaciones",
+    "reason": null,
+    "sources": [
+      "certificaciones"
+    ],
+    "status": "resolved",
+    "updated_at": "2026-12-02T18:17:14+00:00"
+  },
+  "consulta_006": {
+    "answer": "La atención administrativa del Centro Horizonte se realiza exclusivamente por correo electrónico a consultas@centrohorizonte.example.",
+    "category": "institucion",
+    "reason": null,
+    "sources": [
+      "institucion"
+    ],
+    "status": "resolved",
+    "updated_at": "2026-12-02T18:17:15+00:00"
+  },
+  "consulta_007": {
+    "answer": "Para Programación Inicial no se solicita experiencia laboral previa ni conocimientos previos de programación. El grupo comienza el 9 de marzo de 2027 y se reúne los martes y jueves de 19:00 a 21:00, hora de Uruguay.",
+    "category": "cursos",
+    "reason": null,
+    "sources": [
+      "cursos",
+      "inscripciones",
+      "calendario"
+    ],
+    "status": "resolved",
+    "updated_at": "2026-12-02T18:17:16+00:00"
+  },
+  "consulta_008": {
+    "answer": "Sí, el curso de Programación Inicial es gratuito. Quienes completen al menos el 80% de las actividades obligatorias y entreguen el proyecto final reciben una constancia digital de participación en formato PDF.",
+    "category": "cursos",
+    "reason": null,
+    "sources": [
+      "cursos",
+      "certificaciones"
+    ],
+    "status": "resolved",
+    "updated_at": "2026-12-02T18:17:17+00:00"
+  },
+  "consulta_009": {
+    "answer": null,
+    "category": "inscripciones",
+    "reason": "La documentación no publica información sobre cursos en modalidad presencial para el verano, por lo que la segunda parte de la consulta requiere revisión.",
+    "sources": [
+      "cursos",
+      "calendario"
+    ],
+    "status": "needs_review",
+    "updated_at": "2026-12-02T18:17:19+00:00"
+  },
+  "consulta_010": {
+    "answer": null,
+    "category": "inscripciones",
+    "reason": "La documentación no tiene información publicada sobre pagos en cuotas para actividades que tuvieran costo.",
+    "sources": [
+      "inscripciones"
+    ],
+    "status": "needs_review",
+    "updated_at": "2026-12-02T18:17:19+00:00"
+  },
+  "consulta_011": {
+    "answer": "La institución no publica información sobre cursos en modalidad presencial para el verano, y no hay fechas de inicio anunciadas para enero de 2027.",
+    "category": "calendario",
+    "reason": null,
+    "sources": [
+      "cursos",
+      "calendario"
+    ],
+    "status": "resolved",
+    "updated_at": "2026-12-02T18:17:20+00:00"
+  },
+  "consulta_012": {
+    "answer": null,
+    "category": "cursos",
+    "reason": "La consulta es ambigua ya que no especifica a cuál de los cursos (Programación Inicial, Herramientas Digitales o Seguridad Digital Cotidiana) se refiere.",
+    "sources": [
+      "cursos"
+    ],
+    "status": "needs_review",
+    "updated_at": "2026-12-02T18:17:21+00:00"
+  }
+}

@@ -1,0 +1,167 @@
+# Presentación y demostración
+
+Demostración del sistema de consultas del Centro Horizonte para la defensa del
+integrador. Duración objetivo: **10–12 minutos**, con 5 minutos de demo real.
+
+## Antes de empezar (checklist de 2 minutos)
+
+```text
+docker compose up -d --wait
+docker compose ps
+curl http://127.0.0.1:5678/healthz
+```
+
+- [ ] n8n responde `{"status":"ok"}` y el contenedor está `healthy`.
+- [ ] El workflow **Consultas Centro Horizonte** está **Active**.
+- [ ] La credencial de Gemini está seleccionada en el nodo **Gemini**.
+- [ ] `config.json` apunta a `http://127.0.0.1:5678/webhook/consultas`.
+- [ ] Hay conexión a internet y cuota disponible (no ejecutar 15 consultas
+      seguidas: el límite gratuito es 15 por minuto).
+- [ ] Terminal con fuente grande y `data/state.json` cerrado en el editor.
+
+Para una demo desde cero, borrar `data/state.json` antes de empezar (es un
+archivo local ignorado por git). Para la demo de persistencia, conservarlo. La
+demo de fallo usa `data/state_prueba.json`, independiente del estado real:
+borrarlo antes de empezar esa parte.
+
+## Guion
+
+### 1. Problema y alcance — 1 min (Abigail Rey)
+
+Centro Horizonte recibe consultas administrativas. Algunas se responden con la
+documentación institucional; otras son ambiguas, piden datos que no están
+publicados o quedan fuera del alcance. El sistema responde solo con evidencia o
+deriva a una persona, y nunca inventa.
+
+Aclarar lo que **no** hace: no usa RAG, embeddings, agentes, base de datos,
+correo ni interfaz gráfica. Es un prototipo local con datos sintéticos.
+
+### 2. Arquitectura y decisiones — 2 min (Abigail Rey)
+
+```text
+inbox/*.txt → processor.py → Webhook n8n → Gemini → JSON → validación → data/state.json
+```
+
+- **Python** lee el inbox, envía `{"id","question"}`, valida el contrato y
+  persiste el estado de forma atómica. No llama a Gemini directamente.
+- **n8n** lee la documentación montada en solo lectura, arma el prompt, llama a
+  Gemini y normaliza la respuesta a los seis campos.
+- **Gemini** clasifica y redacta usando solo el documento; el `id` lo inyecta el
+  Webhook, no se confía en el modelo.
+
+Decisiones para justificar: por qué el estado guarda `error` y no
+`needs_review` ante fallos técnicos; por qué se omiten las finalizadas; por qué
+una fuente inválida o duplicada se descarta; por qué el prompt se genera desde
+`tools/prompt.txt`.
+
+### 3. Demostración — 5 min (Alejo Fernández y Estela Barreto)
+
+**a) Consulta resuelta.** Ejecutar solo la consulta 006:
+
+```text
+python tests/probar_webhook.py --id consulta_006 --question "¿Cómo puedo contactar al área administrativa?"
+```
+
+Mostrar: `status: resolved`, `category: institucion`, la respuesta con el correo
+`consultas@centrohorizonte.example` y `sources: ["institucion"]`. El dato está
+literal en `knowledge/knowledge_base.md`.
+
+**b) Consulta derivada.** Consulta 012 (ambigua):
+
+```text
+python tests/probar_webhook.py --id consulta_012 --question "¿Cuánto cuesta y qué necesito para inscribirme?"
+```
+
+Mostrar: `needs_review`, `answer: null`, un `reason` que explica la ambigüedad y
+las fuentes consultadas. La política exige no elegir un curso por el estudiante.
+
+**c) Fallo técnico y recuperación.** Sin depender de la red, usar el mock. En una
+terminal:
+
+```text
+python tests/mock_webhook.py --port 18765 --mode http_500
+```
+
+En otra, borrar el estado de prueba y ejecutar:
+
+```text
+rm -f data/state_prueba.json
+python processor.py --config config_prueba.json
+```
+
+Mostrar que las consultas quedan en `error` con `attempts: 1` y que el motivo es
+el HTTP 500. Detener el mock, levantarlo en modo `ok` y ejecutar de nuevo:
+
+```text
+python tests/mock_webhook.py --port 18765 --mode ok
+python processor.py --config config_prueba.json
+```
+
+Solo se reintentan las que estaban en `error`. Mencionar el caso real: durante la
+integración una consulta quedó en `error` por cuota 429 y el reintento la
+resolvió, sin tocar las demás.
+
+**d) Persistencia.** Ejecutar `python processor.py` con las doce consultas ya
+procesadas y mostrar el resumen: **12 omitidas, 0 solicitudes**. Abrir
+`data/state.json` y mostrar una entrada `resolved` y una `needs_review`.
+
+### 4. Pruebas y mejora — 2 min (Abigail Rey)
+
+- Línea de base: 9 resueltas y 3 derivadas.
+- Problema real: `consulta_011` («¿Habrá cursos presenciales en enero de 2027?»)
+  se respondía `resolved` usando «no se publica información» como si fuera una
+  negación.
+- Cambio en el prompt: distinguir negación explícita de falta de información.
+  Resultado: `consulta_011` pasó a `needs_review` sin regresiones.
+- Segundo cambio: un servicio que la institución no presta se clasifica
+  `fuera_de_alcance` y se deriva. `consulta_015` pasó de `resolved` a
+  `needs_review`.
+- Resultado final: **8 resueltas y 4 derivadas**, igual a lo esperado antes de
+  ejecutar. Evidencia en `docs/evidencias/estado_linea_base.json` y
+  `docs/evidencias/estado_final.json`.
+- Fallos técnicos probados: inbox vacío, consulta vacía, conexión rechazada,
+  HTTP 500, JSON inválido, contrato roto, estado corrupto y reintento. Todos en
+  `docs/pruebas.md`, sección A.
+
+### 5. Cierre — 1 min (Estela Barreto)
+
+- Limitaciones: ejecución manual, cuota gratuita de 15 solicitudes por minuto,
+  categoría de la primera pregunta en consultas multi-tema.
+- Próximos pasos: espera automática ante 429, más casos de prueba y revisión
+  humana de las derivaciones.
+
+## Reparto de la exposición
+
+| Bloque | Expone |
+|---|---|
+| Problema, diseño y decisiones | Abigail Rey |
+| Procesador Python y persistencia | Alejo Fernández |
+| Workflow n8n, prompt y Gemini | Estela Barreto |
+| Pruebas, mejora y cierre | Abigail Rey y Estela Barreto |
+
+Todos deben poder explicar cualquier artefacto: si una pregunta cae fuera del
+bloque asignado, la responde quien lo haya trabajado y luego se complementa.
+
+## Comandos de respaldo
+
+```text
+docker compose up -d --wait
+python tests/probar_webhook.py
+python processor.py
+python processor.py
+copy inbox_extra\consulta_013.txt inbox\
+python processor.py
+```
+
+## Preguntas probables y respuesta corta
+
+| Pregunta | Respuesta |
+|---|---|
+| ¿Por qué no usa RAG? | La consigna lo prohíbe y el documento es pequeño (3 KB); se envía completo en el prompt. |
+| ¿Qué pasa si Gemini falla? | n8n falla con HTTP 5xx, Python guarda `error` con `attempts` y reintenta en la corrida siguiente. Nunca se marca `needs_review` por un fallo técnico. |
+| ¿Qué pasa si el estado está corrupto? | El programa aborta con código 2 y no sobrescribe el archivo, para no perder información. |
+| ¿Cómo evitan que invente? | El prompt limita la respuesta a la documentación, exige fuentes válidas y el validador rechaza cualquier respuesta fuera del contrato. |
+| ¿Por qué `horarios` no es fuente? | Es una categoría permitida, pero la especificación solo admite cinco identificadores de fuente y `horarios` no es uno de ellos. |
+| ¿Qué pasa con una consulta vacía? | Se marca `error` sin llamar a n8n. |
+| ¿Por qué se deriva la 015? | Porque pide servicios que la institución no presta; la política indica derivar lo que está fuera del alcance. |
+| ¿Cómo se reparte el trabajo? | Diseño y documentación Abigail; Python y entorno Alejo; n8n y prompt Estela; todos revisan y ensayan. |

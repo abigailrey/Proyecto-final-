@@ -1,0 +1,8 @@
+{
+  "id": "consulta_ejemplo",
+  "category": "horarios",
+  "status": "resolved",
+  "answer": "",
+  "reason": "no debería estar presente",
+  "sources": ["horarios", "cursos", "cursos"]
+}

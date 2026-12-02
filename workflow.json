@@ -1,0 +1,202 @@
+{
+  "name": "Consultas Centro Horizonte",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "consultas",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "0c697a55-f478-537e-8e20-e8859fec96fd",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -460,
+        0
+      ],
+      "webhookId": "6c11af0e-852a-558e-9cbb-b7823973a007"
+    },
+    {
+      "parameters": {
+        "operation": "read",
+        "fileSelector": "/files/knowledge/knowledge_base.md",
+        "options": {}
+      },
+      "id": "53a48961-f14d-5eea-8069-55e1ed12be1d",
+      "name": "Leer conocimiento",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1.1,
+      "position": [
+        -240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "text",
+        "binaryPropertyName": "data",
+        "destinationKey": "documento",
+        "options": {}
+      },
+      "id": "f0abf97c-d5ff-51ab-acb4-10ecb2620b7a",
+      "name": "Extraer texto",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.2,
+      "position": [
+        -20,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Arma el contexto: documentación completa + consulta del Webhook.\nconst entradaWebhook = $('Webhook').first().json;\nlet cuerpo = entradaWebhook.body;\nif (typeof cuerpo === 'string') {\n  try { cuerpo = JSON.parse(cuerpo); } catch (e) { cuerpo = null; }\n}\nconst solicitud = (cuerpo && typeof cuerpo === 'object') ? cuerpo : entradaWebhook;\nconst documento = $input.first().json.documento;\nconst plantilla = \"Sos el asistente administrativo del Centro Horizonte. Respondés consultas de\\nestudiantes usando EXCLUSIVAMENTE la documentación institucional que se incluye\\nabajo. No usás conocimiento externo, no suponés datos y no completás huecos con\\ninformación que no esté escrita.\\n\\nDOCUMENTACIÓN OFICIAL (única fuente de verdad)\\n\\\"\\\"\\\"\\n{{DOCUMENTO}}\\n\\\"\\\"\\\"\\n\\nCONSULTA DEL ESTUDIANTE\\n\\\"\\\"\\\"\\n{{PREGUNTA}}\\n\\\"\\\"\\\"\\n\\nCÓMO DECIDIR EL ESTADO\\n\\nUsá \\\"resolved\\\" solo si TODAS las partes de la consulta se responden con hechos\\nexplícitos de la documentación y ninguna requiere intervención humana.\\n\\nUsá \\\"needs_review\\\" si ocurre cualquiera de estas situaciones:\\n- Falta información en la documentación para responder.\\n- La consulta es ambigua: no se entiende a qué curso, período o trámite se refiere.\\n- El tema está fuera de alcance de la institución.\\n- La documentación indica que el caso se resuelve con atención humana.\\n\\nSi la consulta tiene varias preguntas y al menos una necesita revisión, derivá la\\nconsulta completa y explicá en \\\"reason\\\" cuál es la parte problemática.\\n\\nREGLA SOBRE LA AUSENCIA DE INFORMACIÓN\\n\\nDistinguí estos dos casos y no los mezcles:\\n\\n(a) Negación explícita: la documentación afirma que algo NO se ofrece o NO\\ncorresponde (por ejemplo, «no se ofrece certificación internacional» o «no se\\nofrecen servicios bancarios»). En ese caso sí podés responder que no se ofrece.\\n\\n(b) Falta de información: la documentación no menciona el dato, o dice que «no\\nhay información publicada», que «no se publica información sobre…» o que «no hay\\nfechas u horarios anunciados». Eso NO es una negación: no confirma que algo no\\nexista ni que no vaya a existir. Si la consulta pregunta por la existencia, la\\ndisponibilidad o la realización de algo (por ejemplo, «¿habrá…?», «¿planean\\nofrecer…?», «¿va a estar disponible…?»), respondé con estado needs_review y\\nexplicá que la información no está confirmada.\\n\\nCÓMO REDACTAR\\n\\n- \\\"answer\\\": una a tres oraciones claras en español, con hechos del documento.\\n  No agregues datos que no estén escritos.\\n- \\\"reason\\\": una o dos oraciones que expliquen qué falta o por qué se deriva.\\n- No inventes fechas, horarios, precios, requisitos ni contactos.\\n\\nFUENTES PERMITIDAS\\n\\nSolo podés citar estos identificadores, sin repetirlos:\\ninstitucion, cursos, inscripciones, calendario, certificaciones.\\n\\n- Con estado \\\"resolved\\\" citá al menos una fuente que respalde lo que afirmás.\\n- Con estado \\\"needs_review\\\" citá las fuentes que justifiquen la derivación. La\\n  lista puede quedar vacía solo si la consulta no tiene relación con la base.\\n- \\\"horarios\\\" es una categoría válida, pero NO es una fuente válida.\\n\\nCATEGORÍA\\n\\nElegí una sola: institucion, cursos, inscripciones, horarios, calendario,\\ncertificaciones o fuera_de_alcance.\\nSi la consulta mezcla temas, usá la categoría de la primera pregunta. Si todo el\\ncontenido es ajeno a la institución, usá fuera_de_alcance.\\n\\nSi la consulta pide un servicio que la institución no presta (por ejemplo,\\nasesoramiento migratorio o servicios bancarios), usá la categoría\\nfuera_de_alcance con estado needs_review y explicá en \\\"reason\\\" que el tema está\\nfuera del alcance. En ese caso podés citar la fuente institucion.\\n\\n\\nFORMATO DE SALIDA\\n\\nDevolvés únicamente un objeto JSON válido, sin texto antes ni después, sin\\nbloques de código y sin comentarios, con exactamente estas seis claves:\\n\\n{\\n  \\\"id\\\": \\\"el id recibido, copiado exactamente\\\",\\n  \\\"category\\\": \\\"una de las categorías permitidas\\\",\\n  \\\"status\\\": \\\"resolved o needs_review\\\",\\n  \\\"answer\\\": \\\"texto si el estado es resolved, o null si es needs_review\\\",\\n  \\\"reason\\\": \\\"null si el estado es resolved, o texto si es needs_review\\\",\\n  \\\"sources\\\": [\\\"identificadores de fuente permitidos, sin duplicados\\\"]\\n}\\n\";\nconst prompt = plantilla\n  .replaceAll('{{DOCUMENTO}}', () => documento)\n  .replaceAll('{{PREGUNTA}}', () => String(solicitud.question ?? ''));\nreturn [{ json: { id: solicitud.id, question: solicitud.question, prompt } }];\n"
+      },
+      "id": "c821206d-ce01-59fc-9fcd-397f82de1ef8",
+      "name": "Armar prompt",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        200,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "text",
+        "operation": "message",
+        "modelId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "models/gemini-3.5-flash-lite",
+          "cachedResultName": "gemini-3.5-flash-lite"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "={{ $json.prompt }}",
+              "role": "user"
+            }
+          ]
+        },
+        "simplify": true,
+        "jsonOutput": true,
+        "options": {
+          "systemMessage": "Respondés consultas administrativas usando solo la documentación provista. Devolvés únicamente JSON válido, sin texto adicional.",
+          "temperature": 0,
+          "maxOutputTokens": 2048,
+          "includeMergedResponse": true
+        }
+      },
+      "id": "a7dc64dd-4275-5e53-a12b-283c26b12be5",
+      "name": "Gemini",
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        420,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Deja la respuesta del modelo en el contrato exacto de seis campos.\nconst entradaWebhook = $('Webhook').first().json;\nlet cuerpo = entradaWebhook.body;\nif (typeof cuerpo === 'string') {\n  try { cuerpo = JSON.parse(cuerpo); } catch (e) { cuerpo = null; }\n}\nconst solicitud = (cuerpo && typeof cuerpo === 'object') ? cuerpo : entradaWebhook;\nconst entrada = $input.first().json;\n\nfunction textoDeRespuesta(item) {\n  if (item && typeof item.mergedResponse === 'string') return item.mergedResponse;\n  const partes = item && item.content && item.content.parts;\n  if (Array.isArray(partes)) {\n    return partes.map((p) => (p && typeof p.text === 'string' ? p.text : '')).join('');\n  }\n  if (item && typeof item.text === 'string') return item.text;\n  return '';\n}\n\nlet texto = textoDeRespuesta(entrada).trim();\nif (!texto) throw new Error('Gemini no devolvió texto utilizable.');\ntexto = texto.replace(/^```(?:json)?/i, '').replace(/```$/, '').trim();\n\nlet datos;\ntry {\n  datos = JSON.parse(texto);\n} catch (error) {\n  throw new Error('Gemini no devolvió JSON válido: ' + texto.slice(0, 200));\n}\n\nif (!datos || typeof datos !== 'object' || Array.isArray(datos)) {\n  throw new Error('La respuesta de Gemini no es un objeto JSON.');\n}\n\nconst CATEGORIAS = ['institucion', 'cursos', 'inscripciones', 'horarios', 'calendario', 'certificaciones', 'fuera_de_alcance'];\nconst FUENTES = ['institucion', 'cursos', 'inscripciones', 'calendario', 'certificaciones'];\n\nconst categoria = typeof datos.category === 'string' ? datos.category : '';\nif (!CATEGORIAS.includes(categoria)) {\n  throw new Error('Categoría inválida: ' + JSON.stringify(datos.category));\n}\n\nconst estado = datos.status;\nif (estado !== 'resolved' && estado !== 'needs_review') {\n  throw new Error('Estado inválido: ' + JSON.stringify(datos.status));\n}\n\nconst fuentes = [...new Set(\n  (Array.isArray(datos.sources) ? datos.sources : [])\n    .filter((f) => typeof f === 'string' && FUENTES.includes(f)),\n)];\n\nconst answer = estado === 'resolved' ? String(datos.answer == null ? '' : datos.answer).trim() : null;\nconst reason = estado === 'needs_review' ? String(datos.reason == null ? '' : datos.reason).trim() : null;\n\nif (estado === 'resolved' && !answer) throw new Error('Estado resolved sin answer.');\nif (estado === 'resolved' && fuentes.length === 0) throw new Error('Estado resolved sin fuentes válidas.');\nif (estado === 'needs_review' && !reason) throw new Error('Estado needs_review sin reason.');\n\nreturn [{\n  json: {\n    id: solicitud.id,\n    category: categoria,\n    status: estado,\n    answer,\n    reason,\n    sources: fuentes,\n  },\n}];\n"
+      },
+      "id": "71dbfc4c-1e64-51d4-9a82-58bc2a1e1f23",
+      "name": "Normalizar respuesta",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        640,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "firstIncomingItem",
+        "options": {}
+      },
+      "id": "bd759825-4415-5313-8974-7ae302ddcf21",
+      "name": "Responder",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [
+        860,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Leer conocimiento",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Leer conocimiento": {
+      "main": [
+        [
+          {
+            "node": "Extraer texto",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extraer texto": {
+      "main": [
+        [
+          {
+            "node": "Armar prompt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Armar prompt": {
+      "main": [
+        [
+          {
+            "node": "Gemini",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini": {
+      "main": [
+        [
+          {
+            "node": "Normalizar respuesta",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalizar respuesta": {
+      "main": [
+        [
+          {
+            "node": "Responder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "active": false
+}
