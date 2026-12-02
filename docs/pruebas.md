@@ -25,7 +25,7 @@ Para repetir las pruebas técnicas sin n8n:
 
 ```text
 python tests/mock_webhook.py --port 18765 --mode ok
-python processor.py --config <config-de-prueba>
+python processor.py --config config_prueba.json
 ```
 
 ## A. Comprobaciones técnicas del procesador (mock)

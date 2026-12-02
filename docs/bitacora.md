@@ -165,3 +165,48 @@ Acuerdos iniciales:
   2. Actualizar README y presentación con los resultados finales.
   3. Preparar la demo de una resuelta, una derivada y un fallo recuperado.
   4. Verificar la entrega desde un clon limpio del repositorio.
+
+### 2026-12-02 — Sesión 4: publicación y verificación desde cero
+
+- **Participantes:** Alejo Fernández (publicación y verificación); revisión de
+  Abigail Rey y Estela Barreto pendiente.
+- **Propósito:** dejar la entrega en el repositorio y comprobar que se puede
+  reproducir desde una copia limpia, sin depender de archivos locales.
+- **Cambios realizados y evidencia asociada:**
+  - Se inicializó el repositorio local en la rama `main`, se agregó el remoto
+    `https://github.com/abigailrey/Proyecto-final-.git` y se publicó el primer
+    commit con todo el proyecto.
+  - Se clonó el repositorio en una carpeta temporal vacía. El clon contiene
+    `README.md`, `processor.py`, `workflow.json`, `compose.yaml`,
+    `config.example.json`, la documentación, las 12 consultas y los 3 casos
+    propios.
+  - En el clon se copió `config.example.json`, se apuntó al Webhook falso y se
+    ejecutó el procesador: 12 resueltas en la primera corrida y 12 omitidas en la
+    segunda, sin errores.
+  - `python -m py_compile` pasó para `processor.py`, `http_client.py`, el mock y
+    el generador del workflow.
+- **Decisiones y motivos:**
+  - Se versiona `config_prueba.json` porque solo apunta al Webhook falso y no
+    contiene claves; permite repetir las pruebas técnicas sin editar archivos.
+  - Se versionan los estados de evidencia (`docs/evidencias/`) pero no
+    `data/state.json` ni `config.json`, que quedan ignorados por git.
+  - El `workflow.json` se versiona sin credenciales embebidas: la credencial se
+    selecciona al importarlo, así no se filtra la clave.
+- **Dificultades y cómo se investigaron:**
+  - El repositorio remoto existía pero estaba vacío y la carpeta local no era un
+    repositorio git; se inicializó y se publicó la rama `main`.
+  - La evidencia de la línea de base tenía 13 entradas porque se copió después de
+    probar `consulta_013`; se corrigió a las 12 del starter para que coincida con
+    la tabla documentada.
+- **Uso de IA y cómo se verificó:** la revisión de archivos, el chequeo de
+  secretos y el guion de la prueba desde el clon se hicieron con asistencia de IA.
+  Se verificaron ejecutando el clon real y comparando los conteos (12 resueltas,
+  luego 12 omitidas) y la lista de archivos versionados.
+- **Material generado que se corrigió o descartado:** se descartó la idea de
+  versionar el estado real y la configuración local; se reemplazaron por
+  `config_prueba.json` y por las evidencias de solo lectura.
+- **Próximos pasos y responsables:**
+  1. Revisar el repositorio las tres integrantes y confirmar que cada una puede
+     explicar los artefactos (equipo).
+  2. Ensayar la demo completa, incluyendo el fallo con el mock (equipo).
+  3. Congelar el repositorio el 14/12 y entregar el 15/12 (coordinación).

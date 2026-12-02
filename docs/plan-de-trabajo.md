@@ -102,7 +102,7 @@ mostrar la clave).
 - [x] Completar la bitácora con contribuciones y uso de IA.
 - [x] Preparar la demo: una resuelta, una derivada, un fallo recuperado.
 - [ ] Ensayar la exposición con las tres integrantes.
-- [ ] Subir todo al repositorio y probar desde una copia limpia.
+- [x] Subir todo al repositorio y probar desde una copia limpia.
 
 **Evidencia:** repositorio, `presentacion/README.md`, ensayo.
 

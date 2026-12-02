@@ -15,6 +15,8 @@ ejecuciones.
 
 Plan por días y reparto detallado: [`docs/plan-de-trabajo.md`](docs/plan-de-trabajo.md).
 
+Repositorio: <https://github.com/abigailrey/Proyecto-final->.
+
 ## Cómo funciona
 
 ```text
