@@ -1,3 +1,11 @@
+test_needs_review_avisa_derivacion (test_bot.PruebasFormato.test_needs_review_avisa_derivacion) ... ok
+test_nuevo_id_tiene_prefijo (test_bot.PruebasFormato.test_nuevo_id_tiene_prefijo) ... ok
+test_resolved_muestra_respuesta_y_fuentes (test_bot.PruebasFormato.test_resolved_muestra_respuesta_y_fuentes) ... ok
+test_consulta_vacia_no_llama (test_bot.PruebasResponder.test_consulta_vacia_no_llama) ... ok
+test_contrato_roto_devuelve_error (test_bot.PruebasResponder.test_contrato_roto_devuelve_error) ... ok
+test_derivacion_se_muestra (test_bot.PruebasResponder.test_derivacion_se_muestra) ... ok
+test_fallo_webhook_devuelve_error (test_bot.PruebasResponder.test_fallo_webhook_devuelve_error) ... ok
+test_respuesta_valida_se_muestra_y_registra (test_bot.PruebasResponder.test_respuesta_valida_se_muestra_y_registra) ... ok
 test_estado_con_forma_invalida (test_processor.PruebasEstado.test_estado_con_forma_invalida) ... ok
 test_estado_corrupto_no_se_modifica (test_processor.PruebasEstado.test_estado_corrupto_no_se_modifica) ... ok
 test_estado_inexistente (test_processor.PruebasEstado.test_estado_inexistente) ... ok
@@ -15,6 +23,6 @@ test_needs_review_valido_sin_fuentes (test_processor.PruebasValidacion.test_need
 test_resolved_valido (test_processor.PruebasValidacion.test_resolved_valido) ... ok
 
 ----------------------------------------------------------------------
-Ran 15 tests in 0.041s
+Ran 23 tests in 0.048s
 
 OK

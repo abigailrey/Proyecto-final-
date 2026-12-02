@@ -1,9 +1,10 @@
 # Sistema inteligente de gestión de consultas — Centro Horizonte
 
-Prototipo que procesa consultas administrativas del Centro Horizonte
-(institución ficticia), las responde con evidencia de la documentación
+Prototipo con forma de bot que procesa consultas administrativas del Centro
+Horizonte (institución ficticia), las responde con evidencia de la documentación
 institucional o las deriva a revisión humana, y conserva los resultados entre
-ejecuciones.
+ejecuciones. Se puede usar como bot interactivo por terminal o como procesador
+por lotes sobre archivos.
 
 ## Integrantes
 
@@ -20,18 +21,22 @@ Repositorio: <https://github.com/abigailrey/Proyecto-final->.
 ## Cómo funciona
 
 ```text
-inbox/*.txt → processor.py → Webhook n8n → Gemini → JSON → validación → data/state.json
+bot.py (terminal) ─┐
+                   ├→ Webhook n8n → Gemini → JSON → validación → respuesta
+inbox/*.txt → processor.py ─┘                              └→ data/state.json
 ```
 
-1. `processor.py` lee `config.json`, recorre `inbox/*.txt` y usa el nombre del
+1. `bot.py` pide una consulta por terminal y la envía al mismo Webhook; muestra
+   la respuesta o el aviso de derivación al área humana.
+2. `processor.py` lee `config.json`, recorre `inbox/*.txt` y usa el nombre del
    archivo sin extensión como identificador.
-2. Omite las consultas que ya están `resolved` o `needs_review` y reintenta las
+3. Omite las consultas que ya están `resolved` o `needs_review` y reintenta las
    que quedaron en `error`.
-3. Envía `{"id", "question"}` al Webhook de n8n con `call_n8n` (`http_client.py`).
-4. El workflow de n8n lee `/files/knowledge/knowledge_base.md`, arma el contexto,
+4. Envía `{"id", "question"}` al Webhook de n8n con `call_n8n` (`http_client.py`).
+5. El workflow de n8n lee `/files/knowledge/knowledge_base.md`, arma el contexto,
    consulta a Gemini y devuelve los seis campos del contrato.
-5. Python valida el contrato, muestra el resultado por terminal y guarda el
-   estado de forma atómica en `data/state.json`.
+6. Python valida el contrato, muestra el resultado por terminal y, en el modo
+   por lotes, guarda el estado de forma atómica en `data/state.json`.
 
 Responsabilidades y decisiones: [`docs/diseno.md`](docs/diseno.md).
 
@@ -118,30 +123,88 @@ Salida esperada por consulta:
 Cada ejecución guarda `data/state.json`. Volver a ejecutar con el mismo inbox no
 reenvía las consultas finalizadas; los `error` se reintentan una vez por corrida.
 
+### 5. Bot por terminal
+
+Para conversar con el bot, sin crear archivos:
+
+```text
+python bot.py
+```
+
+Ejemplo de sesión:
+
+```text
+Bot del Centro Horizonte
+Respondo con la documentación institucional. Escribí 'salir' para terminar.
+
+Vos: ¿Cuánto dura Programación Inicial?
+Bot:
+Programación Inicial dura ocho semanas, se dicta en modalidad virtual en directo
+y no requiere conocimientos previos.
+
+Fuentes: cursos
+
+Vos: ¿Hay becas?
+Bot:
+No tengo información suficiente en la documentación para responder.
+Derivo tu consulta al área humana.
+Motivo: La documentación no incluye información sobre becas o descuentos.
+Fuentes consultadas: cursos, inscripciones
+
+Vos: salir
+Hasta luego.
+```
+
+También se puede hacer una sola pregunta:
+
+```text
+python bot.py --once "¿Qué cursos ofrece el Centro Horizonte?"
+```
+
+El bot no guarda credenciales. Las conversaciones se registran en
+`data/terminal_log.jsonl` (ignorado por git) para poder revisarlas; se puede
+desactivar con `--sin-registro`. Si el servicio falla, el bot avisa y no inventa
+una respuesta.
+
 ## Resultados de la integración
 
-El 2/12 se ejecutó la integración completa contra n8n y Gemini con las doce
-consultas del starter:
+El 2/12 se ejecutó la integración completa contra n8n y Gemini.
+
+**Doce consultas del starter:**
 
 - **8 resueltas** (`consulta_001` a `008`) y **4 derivadas** (`009` a `012`),
   sin errores, que coincide con lo esperado antes de ejecutar.
-- Los tres casos propios también dieron lo esperado: `013` y `014`
-  `needs_review`, y `015` `needs_review` con categoría `fuera_de_alcance`.
 - La segunda corrida omitió las doce consultas y no hizo solicitudes nuevas.
-- Durante la integración aparecieron tres fallos reales (opción no admitida por
-  el modelo, cuerpo del Webhook como texto y límite de cuota). Están documentados
-  con su solución en [`docs/pruebas.md`](docs/pruebas.md), sección C.
-- Se corrigió el prompt en dos iteraciones. El antes/después está en
-  `docs/evidencias/` y en la comparación de `docs/pruebas.md`.
+
+**Quince casos propios (`013` a `027`):**
+
+- **8 resueltos** y **7 derivados**, según lo esperado.
+- Cubren las siete categorías, consultas ambiguas, falta de información, temas
+  fuera de alcance, requisitos, constancias y horarios.
+- `consulta_021` («¿Se puede pagar en cuotas?») fue el caso que obligó a una
+  nueva mejora del prompt: primero daba `resolved` y ahora deriva correctamente.
+
+**Estado final:** 27 consultas procesadas (12 públicas + 15 propias), 16
+`resolved` y 11 `needs_review`, sin errores. Las evidencias están en
+`docs/evidencias/`.
+
+Durante la integración aparecieron tres fallos técnicos reales (opción no
+admitida por el modelo, cuerpo del Webhook como texto y límite de cuota). Están
+documentados con su solución en [`docs/pruebas.md`](docs/pruebas.md), sección C.
+El prompt se corrigió en cuatro iteraciones; el antes/después, incluida una
+regresión detectada y corregida, está en la comparación de `docs/pruebas.md`.
 
 ## Pruebas
 
 - Registro completo con resultados reales: [`docs/pruebas.md`](docs/pruebas.md).
-- Pruebas automáticas del procesador (sin Docker ni Gemini):
+- Pruebas automáticas del procesador y del bot (sin Docker ni Gemini):
 
 ```text
 python -m unittest discover -s tests -p "test_*.py"
 ```
+
+Son **23 pruebas**: contrato, estado, inbox, reintento, errores del Webhook y
+formato del bot.
 
 - Prueba rápida del workflow publicado:
 
@@ -163,23 +226,25 @@ archivo antes de repetir una prueba desde cero.
 Modos del mock: `ok`, `needs_review`, `invalid_contract`, `invalid_json`,
 `http_500`. Los fixtures están en `tests/fixtures/`.
 
-Casos propios: `inbox_extra/consulta_013..015.txt` (se copian a `inbox/` para
-probarlos).
+Casos propios: `inbox_extra/consulta_013..027.txt` (se copian a `inbox/` para
+probarlos). La tabla de esperados está en `inbox_extra/README.md` y los
+resultados en `docs/pruebas.md`, sección E.
 
 ## Estructura
 
 ```text
-processor.py            programa principal
+processor.py            procesador por lotes
+bot.py                  bot interactivo por terminal
 http_client.py          transporte HTTP provisto por el starter
 config.example.json     configuración de ejemplo, sin secretos
 compose.yaml            n8n 2.46.5 con la documentación montada en solo lectura
 workflow.json           workflow exportado con el prompt embebido
 knowledge/              base documental institucional
 inbox/                  doce consultas del starter
-inbox_extra/            casos propios de prueba
+inbox_extra/            quince casos propios de prueba
 tests/                  webhook falso, fixtures, pruebas automáticas y del workflow
 tools/                  prompt editable y generador del workflow
-docs/                   diseño, bitácora, pruebas y evidencias
+docs/                   diseño, bitácora, pruebas, guía de uso y evidencias
 presentacion/           guion de la demostración
 ```
 
@@ -197,6 +262,7 @@ presentacion/           guion de la demostración
 
 ## Documentación
 
+- [Guía de uso para el equipo](docs/guia-uso.md)
 - [Diseño](docs/diseno.md)
 - [Bitácora](docs/bitacora.md)
 - [Pruebas](docs/pruebas.md)

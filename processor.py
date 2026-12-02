@@ -289,7 +289,7 @@ def mostrar_resultado(id_consulta: str, entrada: dict[str, Any]) -> None:
     elif estado == "needs_review":
         fuentes = ", ".join(entrada["sources"]) or "ninguna"
         print(f"[{id_consulta}] needs_review · {entrada['category']} · fuentes: {fuentes}")
-        print(f"    Motivo: {entrada['reason']}")
+        print(f"    Derivada al área humana: {entrada['reason']}")
     else:
         print(f"[{id_consulta}] error (intento {entrada.get('attempts', 1)})")
         print(f"    {entrada['reason']}")

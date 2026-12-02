@@ -1,0 +1,38 @@
+[consulta_001] omitida: ya está resolved.
+[consulta_002] omitida: ya está resolved.
+[consulta_003] omitida: ya está resolved.
+[consulta_004] omitida: ya está resolved.
+[consulta_005] omitida: ya está resolved.
+[consulta_006] omitida: ya está resolved.
+[consulta_007] omitida: ya está resolved.
+[consulta_008] omitida: ya está resolved.
+[consulta_009] omitida: ya está needs_review.
+[consulta_010] omitida: ya está needs_review.
+[consulta_011] omitida: ya está needs_review.
+[consulta_012] omitida: ya está needs_review.
+[consulta_016] resolved · cursos · fuentes: cursos
+    El Centro Horizonte ofrece Programación Inicial, que dura ocho semanas; Herramientas Digitales, que dura seis semanas; y Seguridad Digital Cotidiana, que dura cuatro semanas.
+[consulta_017] resolved · inscripciones · fuentes: institucion, inscripciones
+    No, no es posible inscribirse si se tienen 15 años, ya que para realizar inscripciones se requiere tener al menos 16 años.
+[consulta_018] resolved · certificaciones · fuentes: certificaciones
+    La constancia digital de participación que se entrega al completar los requisitos no equivale a un título universitario.
+[consulta_019] needs_review · calendario · fuentes: cursos, calendario
+    Derivada al área humana: La institución no publica información sobre cursos en modalidad presencial para el verano y no hay fechas u horarios anunciados para enero de 2027.
+[consulta_020] resolved · cursos · fuentes: cursos
+    El curso de Programación Inicial es gratuito.
+[consulta_021] resolved · inscripciones · fuentes: inscripciones
+    No hay información publicada sobre pagos en cuotas para actividades que tuvieran costo.
+[consulta_022] resolved · institucion · fuentes: institucion
+    Centro Horizonte no tiene una sede de atención al público, ya que su atención administrativa se realiza exclusivamente por correo electrónico.
+[consulta_023] needs_review · institucion · fuentes: institucion
+    Derivada al área humana: Las preguntas sobre convenios empresariales o contrataciones especiales se resuelven manualmente.
+[consulta_024] needs_review · fuera_de_alcance · fuentes: institucion
+    Derivada al área humana: La institución no ofrece asesoramiento migratorio y el tema está fuera de su alcance.
+[consulta_025] resolved · calendario · fuentes: calendario
+    Herramientas Digitales comienza el 5 de abril de 2027 y se dicta los lunes de 09:00 a 11:00.
+[consulta_026] resolved · cursos · fuentes: cursos, calendario
+    Seguridad Digital Cotidiana dura cuatro semanas y se dicta los sábados de 10:00 a 12:00.
+[consulta_027] resolved · horarios · fuentes: calendario
+    El próximo grupo de Programación Inicial se reúne los martes y jueves de 19:00 a 21:00, hora de Uruguay.
+Resumen: 24 consultas · 9 resueltas · 3 derivadas · 0 errores · 12 omitidas
+Estado guardado en: D:\Proyecto utec\centro-horizonte\data\state.json

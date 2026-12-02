@@ -12,7 +12,7 @@ artefacto, no solo el propio.
 ### Abigail Rey — coordinación, repositorio y documentación
 
 - [ ] Leer `README.md` completo y comprobar que los comandos funcionan.
-- [ ] Revisar `docs/diseno.md`: problema, límites, responsabilidades y las nueve
+- [ ] Revisar `docs/diseno.md`: problema, límites, responsabilidades y las diez
       decisiones.
 - [ ] Revisar `docs/bitacora.md`: fechas, participantes, dificultades,
       correcciones y uso de IA.
@@ -25,13 +25,16 @@ artefacto, no solo el propio.
 ### Alejo Fernández — Python y entorno
 
 - [ ] Clonar el repositorio en una carpeta vacía y seguir el README desde cero.
-- [ ] Ejecutar `python -m py_compile processor.py http_client.py`.
+- [ ] Ejecutar `python -m py_compile processor.py bot.py http_client.py`.
+- [ ] Ejecutar `python -m unittest discover -s tests -p "test_*.py"`: 23 OK.
 - [ ] Ejecutar el mock en modo `ok` y comprobar 12 resueltas; repetir y comprobar
       12 omitidas.
 - [ ] Probar el estado corrupto: debe salir con código 2 y no modificar el
       archivo.
 - [ ] Probar una consulta vacía: debe quedar en `error` sin llamar a n8n.
 - [ ] Explicar `validar_respuesta`, `guardar_estado` y el reintento de `error`.
+- [ ] Probar `bot.py` con una consulta resuelta y una derivada; explicar cómo
+      muestra las fuentes y el aviso al área humana.
 
 ### Estela Barreto — n8n, prompt y Gemini
 
@@ -39,6 +42,7 @@ artefacto, no solo el propio.
 - [ ] Revisar `tools/prompt.txt`: política, límites y esquema de seis campos.
 - [ ] Ejecutar una consulta resuelta y una derivada; comparar con la
       documentación.
+- [ ] Revisar los 15 casos propios y la mejora de `consulta_021`.
 - [ ] Explicar por qué `horarios` es categoría pero no fuente.
 - [ ] Explicar qué pasa si Gemini falla y por qué no se marca `needs_review`.
 - [ ] Verificar que el workflow activo responda en `/webhook/consultas`.

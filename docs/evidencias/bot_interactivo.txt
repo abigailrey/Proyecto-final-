@@ -1,0 +1,9 @@
+Bot del Centro Horizonte
+Respondo con la documentación institucional. Escribí 'salir' para terminar.
+
+Vos: Bot:
+El curso de Programación Inicial dura ocho semanas.
+
+Fuentes: cursos
+
+Vos: Hasta luego.

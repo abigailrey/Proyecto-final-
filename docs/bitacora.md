@@ -214,3 +214,55 @@ Acuerdos iniciales:
      explicar los artefactos (equipo).
   2. Ensayar la demo completa, incluyendo el fallo con el mock (equipo).
   3. Congelar el repositorio el 14/12 y entregar el 15/12 (coordinación).
+
+### 2026-12-02 — Sesión 5: bot por terminal, más casos y nueva mejora
+
+- **Participantes:** Alejo Fernández (implementación y ejecución); revisión de
+  Abigail Rey y Estela Barreto pendiente.
+- **Propósito:** que el sistema se pueda usar como bot conversacional por
+  terminal, ampliar la cobertura de consultas y corregir un caso real de
+  derivación.
+- **Cambios realizados y evidencia asociada:**
+  - Se agregó `bot.py`: modo interactivo (`python bot.py`) y modo de una sola
+    consulta (`--once`). Muestra la respuesta con fuentes o el mensaje «Derivo
+    tu consulta al área humana». Registra la conversación en
+    `data/terminal_log.jsonl` (ignorado por git).
+  - Se agregaron doce casos propios (`consulta_016` a `027`), con lo que el
+    proyecto queda con 15 casos propios y 27 consultas en total.
+  - Resultado real: 12 públicas (8 resueltas, 4 derivadas) y 15 propias
+    (8 resueltas, 7 derivadas), sin errores.
+  - Se agregaron 8 pruebas del bot; el total sube a **23 pruebas automáticas**,
+    todas OK.
+  - Se actualizaron README, `docs/pruebas.md`, `inbox_extra/README.md` y se creó
+    `docs/guia-uso.md` para que las compañeras puedan usar el sistema.
+- **Decisiones y motivos:**
+  - El bot usa el mismo Webhook y el mismo validador que el procesador, para no
+    duplicar la lógica ni saltear el contrato.
+  - El aviso de derivación se muestra siempre en el texto del bot, aunque el
+    modelo no lo repita en `reason`.
+  - Se agregaron casos de todas las categorías para probar la política, no solo
+    el formato JSON.
+- **Dificultades y cómo se investigaron:**
+  - `consulta_021` («¿Se puede pagar en cuotas?») devolvía `resolved` usando «no
+    hay información publicada» como si fuera una negación. Se agregó el ejemplo
+    al prompt (v4).
+  - El cambio v4 hizo que `consulta_005` («¿Cómo consigo la constancia?») se
+    derivara por la mención de «casos administrativos excepcionales». Se repitió
+    el conjunto público, se detectó la regresión y se agregó una regla sobre
+    casos excepcionales (v5).
+  - La cuota de Gemini obligó a esperar 70 s antes de repetir el conjunto
+    completo para no mezclar resultados con errores 429.
+- **Uso de IA y cómo se verificó:** el bot, los casos y los cambios de prompt se
+  generaron con asistencia de IA. Se verificaron con ejecuciones reales contra
+  n8n y Gemini, con las 23 pruebas automáticas y comparando el estado antes y
+  después (`docs/evidencias/estado_casos_extra_linea_base.json` y
+  `estado_casos_extra_final.json`).
+- **Material generado que se corrigió o descartado:** se descartó el prompt v4
+  sin la regla de casos excepcionales porque rompía `consulta_005`. Se conservó
+  el cambio de `consulta_021` con la corrección posterior.
+- **Próximos pasos y responsables:**
+  1. Probar el bot las tres integrantes y anotar qué preguntas usarán en la demo
+     (equipo).
+  2. Revisar `docs/guia-uso.md` y `docs/revision-equipo.md` (Abigail y Estela).
+  3. Ensayar la demo con una consulta resuelta, una derivada y un fallo
+     recuperado (equipo).

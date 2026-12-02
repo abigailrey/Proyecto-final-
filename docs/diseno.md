@@ -36,11 +36,16 @@ Si en (5) o (6) algo falla, la ejecución de n8n termina en error y el Webhook
 responde 5xx: el fallo técnico lo registra Python como `error`, nunca el modelo
 como `needs_review`.
 
+`bot.py` es una segunda entrada al mismo recorrido: recibe la consulta por
+terminal, envía `{id, question}` al mismo Webhook y muestra la respuesta o el
+aviso de derivación. No duplica la clasificación ni lee la base documental; usa
+el mismo contrato y el mismo validador que el procesador por lotes.
+
 ## Responsabilidades
 
 | Componente | Hace | No hace |
 |---|---|---|
-| **Python** (`processor.py`) | Lee configuración e inbox, decide qué está pendiente, envía por HTTP, valida el contrato, persiste el estado, informa por terminal | No clasifica, no redacta respuestas, no lee la base documental |
+| **Python** (`processor.py` y `bot.py`) | Leen configuración, envían por HTTP, validan el contrato y muestran el resultado; el procesador además decide qué está pendiente y persiste el estado | No clasifican, no redactan respuestas, no leen la base documental |
 | **n8n** | Recibe el Webhook, lee la documentación, construye el contexto, llama a Gemini, normaliza y responde | No guarda estado entre ejecuciones, no decide reintentos |
 | **Gemini** | Clasifica el tema, aplica la política, redacta `answer` o `reason` y elige `sources` | No conoce el inbox, no persiste nada, no ve el `id` como autoridad |
 
@@ -86,6 +91,11 @@ ofrece certificación internacional») sí puede fundamentar una respuesta.
 9. **Categoría principal en consultas multi-tema:** se usa la del tema de la
    primera pregunta; si todas las partes son ajenas a la institución, se usa
    `fuera_de_alcance`.
+10. **El bot reutiliza el mismo camino que el procesador.** `bot.py` no tiene
+    una lógica paralela: envía al mismo Webhook, valida con `validar_respuesta`
+    y muestra el mismo contrato. Así la demo por terminal y el procesamiento por
+    lotes no pueden divergir. El bot agrega el mensaje explícito de derivación
+    cuando el estado es `needs_review`.
 
 ## Organización del trabajo
 

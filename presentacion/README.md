@@ -15,6 +15,8 @@ curl http://127.0.0.1:5678/healthz
 - [ ] El workflow **Consultas Centro Horizonte** está **Active**.
 - [ ] La credencial de Gemini está seleccionada en el nodo **Gemini**.
 - [ ] `config.json` apunta a `http://127.0.0.1:5678/webhook/consultas`.
+- [ ] `python bot.py --once "¿Qué cursos ofrece?"` responde con fuentes.
+- [ ] Las 23 pruebas automáticas pasan.
 - [ ] Hay conexión a internet y cuota disponible (no ejecutar 15 consultas
       seguidas: el límite gratuito es 15 por minuto).
 - [ ] Terminal con fuente grande y `data/state.json` cerrado en el editor.
@@ -39,11 +41,14 @@ correo ni interfaz gráfica. Es un prototipo local con datos sintéticos.
 ### 2. Arquitectura y decisiones — 2 min (Abigail Rey)
 
 ```text
-inbox/*.txt → processor.py → Webhook n8n → Gemini → JSON → validación → data/state.json
+bot.py (terminal) ─┐
+                   ├→ Webhook n8n → Gemini → JSON → validación → respuesta
+inbox/*.txt → processor.py ─┘                              └→ data/state.json
 ```
 
-- **Python** lee el inbox, envía `{"id","question"}`, valida el contrato y
-  persiste el estado de forma atómica. No llama a Gemini directamente.
+- **Python** recibe la consulta (por terminal o desde el inbox), envía
+  `{"id","question"}`, valida el contrato y muestra el resultado. El procesador
+  además persiste el estado de forma atómica. No llama a Gemini directamente.
 - **n8n** lee la documentación montada en solo lectura, arma el prompt, llama a
   Gemini y normaliza la respuesta a los seis campos.
 - **Gemini** clasifica y redacta usando solo el documento; el `id` lo inyecta el
@@ -56,24 +61,30 @@ una fuente inválida o duplicada se descarta; por qué el prompt se genera desde
 
 ### 3. Demostración — 5 min (Alejo Fernández y Estela Barreto)
 
-**a) Consulta resuelta.** Ejecutar solo la consulta 006:
+**a) Consulta resuelta.** Abrir el bot:
 
 ```text
-python tests/probar_webhook.py --id consulta_006 --question "¿Cómo puedo contactar al área administrativa?"
+python bot.py
 ```
 
-Mostrar: `status: resolved`, `category: institucion`, la respuesta con el correo
-`consultas@centrohorizonte.example` y `sources: ["institucion"]`. El dato está
-literal en `knowledge/knowledge_base.md`.
-
-**b) Consulta derivada.** Consulta 012 (ambigua):
+Preguntar:
 
 ```text
-python tests/probar_webhook.py --id consulta_012 --question "¿Cuánto cuesta y qué necesito para inscribirme?"
+¿Qué cursos ofrece el Centro Horizonte y cuánto duran?
 ```
 
-Mostrar: `needs_review`, `answer: null`, un `reason` que explica la ambigüedad y
-las fuentes consultadas. La política exige no elegir un curso por el estudiante.
+Mostrar la respuesta con los tres cursos, sus duraciones y `Fuentes: cursos`.
+Luego escribir `salir`. El dato está literal en `knowledge/knowledge_base.md`.
+
+**b) Consulta derivada.** Sin entrar al modo conversación:
+
+```text
+python bot.py --once "¿Hay becas o descuentos para los cursos?"
+```
+
+Mostrar: «No tengo información suficiente… Derivo tu consulta al área humana»,
+el motivo y las fuentes consultadas. La política exige no inventar cuando la
+documentación no alcanza.
 
 **c) Fallo técnico y recuperación.** Sin depender de la red, usar el mock. En una
 terminal:
@@ -107,18 +118,21 @@ procesadas y mostrar el resumen: **12 omitidas, 0 solicitudes**. Abrir
 
 ### 4. Pruebas y mejora — 2 min (Abigail Rey)
 
-- Línea de base: 9 resueltas y 3 derivadas.
-- Problema real: `consulta_011` («¿Habrá cursos presenciales en enero de 2027?»)
+- Línea de base de las 12 públicas: 9 resueltas y 3 derivadas.
+- Primer problema: `consulta_011` («¿Habrá cursos presenciales en enero de 2027?»)
   se respondía `resolved` usando «no se publica información» como si fuera una
-  negación.
-- Cambio en el prompt: distinguir negación explícita de falta de información.
-  Resultado: `consulta_011` pasó a `needs_review` sin regresiones.
-- Segundo cambio: un servicio que la institución no presta se clasifica
-  `fuera_de_alcance` y se deriva. `consulta_015` pasó de `resolved` a
-  `needs_review`.
-- Resultado final: **8 resueltas y 4 derivadas**, igual a lo esperado antes de
-  ejecutar. Evidencia en `docs/evidencias/estado_linea_base.json` y
-  `docs/evidencias/estado_final.json`.
+  negación. Se corrigió el prompt y pasó a `needs_review`.
+- Segundo problema: `consulta_015` (servicios bancarios y migratorios) daba
+  `resolved`; se agregó la regla de `fuera_de_alcance` y pasó a `needs_review`.
+- Tercer problema: `consulta_021` («¿Se puede pagar en cuotas?») daba `resolved`
+  usando «no hay información publicada» como negación. Se corrigió, pero el primer
+  intento derivó también `consulta_005` («¿Cómo consigo la constancia?»). Se
+  detectó la regresión al repetir el conjunto completo y se agregó una regla
+  sobre casos excepcionales.
+- Resultado final: **12 públicas con 8 resueltas y 4 derivadas**, y **15 casos
+  propios con 8 resueltos y 7 derivados**, sin errores. Evidencia en
+  `docs/evidencias/estado_casos_extra_final.json`.
+- **23 pruebas automáticas** del procesador y del bot, todas OK.
 - Fallos técnicos probados: inbox vacío, consulta vacía, conexión rechazada,
   HTTP 500, JSON inválido, contrato roto, estado corrupto y reintento. Todos en
   `docs/pruebas.md`, sección A.
@@ -146,11 +160,13 @@ bloque asignado, la responde quien lo haya trabajado y luego se complementa.
 
 ```text
 docker compose up -d --wait
-python tests/probar_webhook.py
+python bot.py
+python bot.py --once "¿Hay becas o descuentos?"
 python processor.py
 python processor.py
-copy inbox_extra\consulta_013.txt inbox\
+copy inbox_extra\consulta_021.txt inbox\
 python processor.py
+python -m unittest discover -s tests -p "test_*.py"
 ```
 
 ## Preguntas probables y respuesta corta
@@ -162,6 +178,8 @@ python processor.py
 | ¿Qué pasa si el estado está corrupto? | El programa aborta con código 2 y no sobrescribe el archivo, para no perder información. |
 | ¿Cómo evitan que invente? | El prompt limita la respuesta a la documentación, exige fuentes válidas y el validador rechaza cualquier respuesta fuera del contrato. |
 | ¿Por qué `horarios` no es fuente? | Es una categoría permitida, pero la especificación solo admite cinco identificadores de fuente y `horarios` no es uno de ellos. |
-| ¿Qué pasa con una consulta vacía? | Se marca `error` sin llamar a n8n. |
+| ¿Qué pasa con una consulta vacía? | Se marca `error` sin llamar a n8n; el bot no envía nada. |
 | ¿Por qué se deriva la 015? | Porque pide servicios que la institución no presta; la política indica derivar lo que está fuera del alcance. |
+| ¿Qué diferencia hay entre el bot y el procesador? | El bot conversa por terminal; el procesador lee archivos y guarda estado. Ambos usan el mismo Webhook y el mismo validador. |
+| ¿Se guardan las conversaciones? | Sí, en `data/terminal_log.jsonl`, que está ignorado por git; se puede desactivar con `--sin-registro`. |
 | ¿Cómo se reparte el trabajo? | Diseño y documentación Abigail; Python y entorno Alejo; n8n y prompt Estela; todos revisan y ensayan. |

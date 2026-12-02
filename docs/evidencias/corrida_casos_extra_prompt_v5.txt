@@ -1,0 +1,39 @@
+[consulta_001] resolved · cursos · fuentes: cursos, inscripciones
+    No, el curso de Programación Inicial no requiere conocimientos previos de programación.
+[consulta_002] resolved · calendario · fuentes: calendario
+    El próximo grupo de Programación Inicial comienza el 9 de marzo de 2027 y se reúne los martes y jueves de 19:00 a 21:00, hora de Uruguay.
+[consulta_003] resolved · inscripciones · fuentes: inscripciones
+    Para inscribirse se requiere tener al menos 16 años, informar una dirección de correo y completar los datos solicitados en el formulario electrónico.
+[consulta_004] resolved · cursos · fuentes: cursos
+    Programación Inicial es gratuito.
+[consulta_005] resolved · certificaciones · fuentes: certificaciones
+    Los estudiantes reciben una constancia digital de participación en formato PDF al completar al menos el 80% de las actividades obligatorias y entregar el proyecto final, la cual se envía dentro de las dos semanas siguientes a la finalización del curso.
+[consulta_006] resolved · institucion · fuentes: institucion
+    La atención administrativa del Centro Horizonte se realiza exclusivamente por correo electrónico a consultas@centrohorizonte.example.
+[consulta_007] resolved · cursos · fuentes: cursos, inscripciones, calendario
+    Para Programación Inicial no se solicita experiencia laboral previa. El próximo grupo comienza el 9 de marzo de 2027 y se reúne los martes y jueves de 19:00 a 21:00, hora de Uruguay.
+[consulta_008] resolved · cursos · fuentes: cursos, certificaciones
+    Sí, el curso de Programación Inicial es gratuito. Los estudiantes que completan al menos el 80% de las actividades obligatorias y entregan el proyecto final reciben una constancia digital de participación en formato PDF.
+[consulta_009] needs_review · inscripciones · fuentes: inscripciones, calendario, cursos
+    Derivada al área humana: La documentación indica que se requiere tener al menos 16 años para inscribirse, pero no hay información publicada sobre si se planean ofrecer cursos presenciales en enero de 2027.
+[consulta_010] needs_review · inscripciones · fuentes: inscripciones
+    Derivada al área humana: La documentación no tiene información publicada sobre pagos en cuotas para actividades que tuvieran costo, por lo que este aspecto requiere revisión.
+[consulta_011] needs_review · cursos · fuentes: cursos, calendario
+    Derivada al área humana: La documentación indica que la institución no publica información sobre cursos en modalidad presencial para el verano y que no hay fechas de inicio anunciadas para enero de 2027.
+[consulta_012] needs_review · cursos · fuentes: cursos
+    Derivada al área humana: La consulta es ambigua ya que no se especifica a cuál de los cursos se refiere.
+[consulta_016] omitida: ya está resolved.
+[consulta_017] omitida: ya está resolved.
+[consulta_018] omitida: ya está resolved.
+[consulta_019] omitida: ya está needs_review.
+[consulta_020] omitida: ya está resolved.
+[consulta_021] needs_review · inscripciones · fuentes: inscripciones
+    Derivada al área humana: La documentación indica que no hay información publicada sobre pagos en cuotas para actividades que tuvieran costo.
+[consulta_022] omitida: ya está resolved.
+[consulta_023] omitida: ya está needs_review.
+[consulta_024] omitida: ya está needs_review.
+[consulta_025] omitida: ya está resolved.
+[consulta_026] omitida: ya está resolved.
+[consulta_027] omitida: ya está resolved.
+Resumen: 24 consultas · 8 resueltas · 5 derivadas · 0 errores · 11 omitidas
+Estado guardado en: D:\Proyecto utec\centro-horizonte\data\state.json

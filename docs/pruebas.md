@@ -10,14 +10,16 @@
   solicitudes por minuto).
 - **Datos:** solo sintéticos. Las pruebas que escriben estado trabajan sobre
   copias; las que alteran archivos se hacen fuera de `data/state.json`.
-- **Estado de referencia:** `docs/evidencias/estado_linea_base.json` (antes de la
-  mejora) y `docs/evidencias/estado_final.json` (después).
+- **Estado de referencia:** `docs/evidencias/estado_linea_base.json` (12 públicas
+  antes de las mejoras), `estado_final.json` (12 públicas + 3 casos propios
+  iniciales) y `estado_casos_extra_final.json` (27 consultas, estado definitivo).
 
 Comandos usados:
 
 ```text
 docker compose up -d --wait
 python tests/probar_webhook.py
+python bot.py
 python processor.py
 python -m unittest discover -s tests -p "test_*.py"
 ```
@@ -36,8 +38,17 @@ Evidencias guardadas en `docs/evidencias/`:
 - `prueba_webhook_evidencia_006.txt`: respuesta real del Webhook y contrato
   cumplido.
 - `corrida_sin_reenvio.txt`: segunda corrida con 12 consultas omitidas.
-- `estado_linea_base.json` y `estado_final.json`: estados comparados antes y
-  después de la mejora.
+- `pruebas_automaticas.txt`: 23 pruebas automáticas (procesador y bot), todas OK.
+- `corrida_casos_extra.txt`: primera corrida de los 15 casos propios.
+- `corrida_casos_extra_prompt_v4.txt`: primer intento de corrección y regresión
+  de `consulta_005`.
+- `corrida_casos_extra_prompt_v5.txt`: repetición final tras corregir el prompt.
+- `estado_casos_extra_linea_base.json` y `estado_casos_extra_final.json`:
+  comparación de los casos propios antes y después.
+- `estado_linea_base.json` y `estado_final.json`: estados de las 12 públicas
+  antes y después de las primeras mejoras.
+- `bot_prompt_v5.txt` y `bot_interactivo.txt`: pruebas reales del bot, en modo
+  `--once` y en modo conversación.
 
 ## A. Comprobaciones técnicas del procesador (mock)
 
@@ -66,7 +77,8 @@ Además, `tests/test_processor.py` automatiza 15 pruebas con `unittest` y
 `unittest.mock`: validación del contrato, estado corrupto sin sobrescritura,
 escritura atómica, orden y lectura UTF-8 del inbox, omisión de finalizadas,
 reintento de `error`, contrato roto, consulta vacía, fallo del Webhook y salida
-con código 2 ante un estado corrupto. Resultado: **15 pruebas OK**; la salida
+con código 2 ante un estado corrupto. `tests/test_bot.py` agrega 8 pruebas del
+formato y del manejo de errores del bot. En total: **23 pruebas OK**; la salida
 está en `docs/evidencias/pruebas_automaticas.txt`.
 
 ## B. Normalizador del workflow (offline, sin Gemini)
@@ -114,7 +126,7 @@ prompt corregido (ver comparación).
 | 006 | `resolved` | resolved | resolved | institucion | Correcto |
 | 007 | `resolved` | resolved | resolved | cursos, inscripciones, calendario | Correcto |
 | 008 | `resolved` | resolved | resolved | cursos, certificaciones | Correcto |
-| 009 | `needs_review` | needs_review | needs_review | cursos, calendario | Correcto |
+| 009 | `needs_review` | needs_review | needs_review | inscripciones, calendario, cursos | Correcto |
 | 010 | `needs_review` | needs_review | needs_review | inscripciones | Correcto |
 | 011 | `needs_review` | **resolved** | needs_review | cursos, calendario | Corregido con la mejora |
 | 012 | `needs_review` | needs_review | needs_review | cursos | Correcto |
@@ -124,13 +136,33 @@ citadas son literales de la documentación (por ejemplo, el correo
 `consultas@centrohorizonte.example`, los martes y jueves de 19:00 a 21:00, y el
 80 % de asistencia para la constancia).
 
-## E. Casos propios
+## E. Casos propios (15)
 
-| ID | Tipo | Esperado | Obtenido | Conclusión |
-|---|---|---|---|---|
-| 013 | Ambigua («¿Cuál es el horario y cuánto cuesta?») | `needs_review` | `needs_review`, categoría cursos | Correcto: pide aclarar el curso |
-| 014 | Varias preguntas («¿Hay becas o descuentos y cómo me inscribo?») | `needs_review` | `needs_review`, categoría inscripciones | Correcto: no hay información sobre becas |
-| 015 | Fuera de alcance (asesoramiento migratorio y servicios bancarios) | `needs_review` | `needs_review`, categoría `fuera_de_alcance` | Correcto tras la mejora (antes daba `resolved`) |
+Resultados esperados definidos antes de ejecutar. «Línea base» es la primera
+corrida con el prompt v3; «Final» es con el prompt v5 (ver comparación).
+
+| ID | Tipo | Esperado | Línea base | Final | Conclusión |
+|---|---|---|---|---|---|
+| 013 | Ambigua: no identifica el curso | `needs_review` | needs_review | needs_review | Correcto: pide aclarar el curso |
+| 014 | Becas y descuentos sin información | `needs_review` | needs_review | needs_review | Correcto: deriva |
+| 015 | Servicios bancarios y migratorios | `needs_review`, `fuera_de_alcance` | needs_review | needs_review | Correcto tras la mejora |
+| 016 | Lista de cursos y duraciones | `resolved`, `cursos` | resolved | resolved | Correcto: tres cursos y duraciones |
+| 017 | Inscripción con 15 años | `resolved`, `inscripciones` | resolved | resolved | Correcto: requiere 16 años |
+| 018 | Alcance de la constancia | `resolved`, `certificaciones` | resolved | resolved | Correcto: no es título universitario |
+| 019 | Clases presenciales en verano | `needs_review` | needs_review | needs_review | Correcto: no está confirmado |
+| 020 | Costo y pago de Programación Inicial | `resolved`, `cursos` | resolved | resolved | Correcto: es gratuito |
+| 021 | Pago en cuotas sin información publicada | `needs_review`, `inscripciones` | **resolved** | needs_review | Corregido con el prompt v5 |
+| 022 | Sede física y canal de atención | `resolved`, `institucion` | resolved | resolved | Correcto: no hay sede, solo correo |
+| 023 | Convenios empresariales | `needs_review`, `institucion` | needs_review | needs_review | Correcto: se resuelven manualmente |
+| 024 | Asesoramiento migratorio | `needs_review`, `fuera_de_alcance` | needs_review | needs_review | Correcto: fuera de alcance |
+| 025 | Fecha y horario de Herramientas Digitales | `resolved`, `calendario` | resolved | resolved | Correcto: 5/4/2027, lunes 09:00–11:00 |
+| 026 | Duración y día de Seguridad Digital | `resolved`, `cursos` o `calendario` | resolved | resolved | Correcto: 4 semanas, sábados 10:00–12:00 |
+| 027 | Horario de Programación Inicial | `resolved`, `horarios` o `calendario` | resolved | resolved | Correcto: martes y jueves 19:00–21:00 |
+
+Resultado final de los 15 casos: **8 resueltos y 7 derivados**. El estado
+completo (12 públicas + 15 propias) queda en
+`docs/evidencias/estado_casos_extra_final.json`: 16 `resolved` y 11
+`needs_review`.
 
 ## Comparación de una mejora
 
@@ -158,8 +190,44 @@ se derivan.
 **Resultado del cambio 2:** `consulta_015` pasó a `needs_review`. El conjunto
 público completo se repitió y no hubo regresiones: 8 resueltas y 4 derivadas.
 
-**Decisión:** se conservan ambos cambios. Cada iteración se verificó repitiendo
-las doce consultas completas, no solo el caso modificado.
+**Problema observado 3:** `consulta_021` («¿Se puede pagar en cuotas un curso que
+tenga costo?») se respondía `resolved` con el texto «No hay información publicada
+sobre pagos en cuotas». Es una falta de información, no una negación, y la
+consulta pregunta por una posibilidad. Debía derivarse.
+
+**Cambio 3 (prompt v4):** se agregó el ejemplo de pagos en cuotas a la regla de
+ausencia de información. `consulta_021` pasó a `needs_review`, pero al repetir el
+conjunto público `consulta_005` («¿Cómo consigo la constancia digital?») pasó a
+`needs_review` por la mención de «casos administrativos excepcionales». Fue una
+regresión: el procedimiento normal sí está documentado. La salida está en
+`docs/evidencias/corrida_casos_extra_prompt_v4.txt`.
+
+**Cambio 4 (prompt v5):** se agregó una regla sobre casos excepcionales: la
+mención de atención humana para excepciones no convierte en `needs_review` una
+consulta sobre el procedimiento normal. Se repitieron las doce públicas y los
+quince casos propios: `consulta_005` volvió a `resolved`, `consulta_021` quedó en
+`needs_review` y no hubo otras regresiones.
+
+**Decisión:** se conservan los cambios 1, 2 y 4; el cambio 3 se mantiene solo con
+la corrección del cambio 4. Cada iteración se verificó repitiendo el conjunto
+completo, no solo el caso modificado.
+
+## F. Bot de terminal
+
+Además del procesador por lotes, `bot.py` permite conversar en la terminal. Envía
+la consulta al mismo Webhook y muestra la respuesta o el aviso de derivación.
+
+| Prueba | Entrada | Resultado observado |
+|---|---|---|
+| Consulta resuelta | «¿Qué cursos ofrece el Centro Horizonte y cuánto duran?» | Los tres cursos con sus duraciones y `Fuentes: cursos` |
+| Consulta derivada | «¿Hay becas o descuentos para los cursos?» | «Derivo tu consulta al área humana» y el motivo |
+| Contrato inválido | Mock con `id` distinto | Mensaje de error, sin respuesta inventada |
+| Fallo del Webhook | Mock con HTTP 500 | «No pude comunicarme con el servicio…» |
+| Consulta vacía | Solo espacios | No llama a n8n |
+
+Las pruebas del bot están automatizadas en `tests/test_bot.py` (8 pruebas). El
+total del proyecto es **23 pruebas automáticas**, todas OK. Las conversaciones se
+registran en `data/terminal_log.jsonl`, que está ignorado por git.
 
 ## Limitaciones
 
@@ -179,8 +247,11 @@ las doce consultas completas, no solo el caso modificado.
 ```text
 docker compose up -d --wait
 python tests/probar_webhook.py
-python processor.py      # primera corrida: 12 consultas
-python processor.py      # segunda corrida: 12 omitidas
+python bot.py             # conversación por terminal; 'salir' para terminar
+python bot.py --once "¿Qué cursos ofrece el Centro Horizonte?"
+python processor.py       # primera corrida: 12 consultas
+python processor.py       # segunda corrida: 12 omitidas
 copy inbox_extra\consulta_*.txt inbox\
-python processor.py      # procesa solo los casos nuevos
+python processor.py       # procesa los casos propios
+python -m unittest discover -s tests -p "test_*.py"
 ```

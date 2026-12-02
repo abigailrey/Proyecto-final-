@@ -101,6 +101,7 @@ mostrar la clave).
 - [x] Revisar que no haya claves ni datos reales.
 - [x] Completar la bitácora con contribuciones y uso de IA.
 - [x] Preparar la demo: una resuelta, una derivada, un fallo recuperado.
+- [x] Agregar el bot por terminal y los quince casos propios.
 - [ ] Ensayar la exposición con las tres integrantes.
 - [x] Subir todo al repositorio y probar desde una copia limpia.
 
@@ -144,6 +145,7 @@ mostrar la clave).
 
 - [x] `README.md`
 - [x] `processor.py`
+- [x] `bot.py`
 - [x] `http_client.py`
 - [x] `compose.yaml`
 - [x] `config.example.json`
@@ -153,6 +155,7 @@ mostrar la clave).
 - [x] `docs/diseno.md`
 - [x] `docs/bitacora.md`
 - [x] `docs/pruebas.md`
+- [x] `docs/guia-uso.md`
 - [x] `presentacion/README.md`
 
 Estado al 2/12: los artefactos están completos y la integración funciona. Queda

@@ -11,7 +11,14 @@ Son archivos de solo lectura para la defensa; el estado activo es
 | `verificacion_entorno.txt` | 2026-12-02, con n8n en marcha | Versiones de Docker, Compose y n8n, estado del contenedor, healthcheck y prueba de que el montaje es de solo lectura |
 | `prueba_webhook_evidencia_006.txt` | 2026-12-02, workflow publicado | Respuesta real del Webhook para una consulta administrativa y confirmación del contrato |
 | `corrida_sin_reenvio.txt` | 2026-12-02, después de la integración | Segunda corrida sobre las 12 consultas finalizadas: 0 solicitudes y 12 omitidas |
-| `pruebas_automaticas.txt` | 2026-12-02 | Salida de `unittest`: 15 pruebas del procesador, todas OK |
+| `pruebas_automaticas.txt` | 2026-12-02 | Salida de `unittest`: 23 pruebas del procesador y del bot, todas OK |
+| `corrida_casos_extra.txt` | 2026-12-02, primera corrida de los 15 casos propios | Resultados de `013` a `027`; `021` quedó mal como `resolved` |
+| `corrida_casos_extra_prompt_v4.txt` | 2026-12-02, primer intento de corrección | `021` pasó a `needs_review`, pero `005` también se derivó por error (regresión) |
+| `corrida_casos_extra_prompt_v5.txt` | 2026-12-02, después de corregir el prompt | Repetición del conjunto público y de `021`; `005` volvió a `resolved` y `021` a `needs_review` |
+| `estado_casos_extra_linea_base.json` | Antes de la mejora del prompt v4 | 27 entradas: 17 `resolved` y 10 `needs_review` (con `021` mal) |
+| `estado_casos_extra_final.json` | Después del prompt v5 | 27 entradas: 16 `resolved` y 11 `needs_review` |
+| `bot_prompt_v5.txt` | 2026-12-02, bot contra n8n real | Una consulta resuelta con fuentes y una derivada con el aviso al área humana |
+| `bot_interactivo.txt` | 2026-12-02, modo conversación | Pregunta escrita por entrada estándar, respuesta con fuentes y salida con `salir` |
 
 Cómo se generaron:
 

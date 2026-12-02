@@ -1,0 +1,39 @@
+[consulta_001] resolved · cursos · fuentes: cursos, inscripciones
+    No, el curso de Programación Inicial no requiere conocimientos previos de programación.
+[consulta_002] resolved · calendario · fuentes: calendario
+    El próximo grupo de Programación Inicial se reúne los martes y jueves de 19:00 a 21:00, hora de Uruguay.
+[consulta_003] resolved · inscripciones · fuentes: inscripciones
+    Para inscribirse se requiere tener al menos 16 años, informar una dirección de correo y completar los datos solicitados en el formulario electrónico.
+[consulta_004] resolved · cursos · fuentes: cursos
+    El curso de Programación Inicial es gratuito.
+[consulta_005] needs_review · certificaciones · fuentes: certificaciones
+    Derivada al área humana: La documentación indica que los casos administrativos excepcionales relacionados con constancias se resuelven mediante atención humana.
+[consulta_006] resolved · institucion · fuentes: institucion
+    La atención administrativa del Centro Horizonte se realiza exclusivamente por correo electrónico a consultas@centrohorizonte.example.
+[consulta_007] resolved · cursos · fuentes: inscripciones, calendario
+    Para Programación Inicial no se solicita experiencia laboral previa y se reúne los martes y jueves de 19:00 a 21:00, hora de Uruguay.
+[consulta_008] resolved · cursos · fuentes: cursos, certificaciones
+    Sí, Programación Inicial es gratuito. Los estudiantes que completan al menos el 80% de las actividades obligatorias y entregan el proyecto final reciben una constancia digital de participación en formato PDF.
+[consulta_009] needs_review · inscripciones · fuentes: cursos, calendario
+    Derivada al área humana: La documentación no publica información sobre cursos en modalidad presencial para el verano ni sobre el mes de enero de 2027.
+[consulta_010] needs_review · inscripciones · fuentes: inscripciones
+    Derivada al área humana: Las inscripciones se realizan a través de un formulario electrónico, pero la documentación indica que no hay información publicada sobre pagos en cuotas para actividades que tuvieran costo.
+[consulta_011] needs_review · calendario · fuentes: calendario
+    Derivada al área humana: La documentación indica que no hay fechas de inicio anunciadas para enero de 2027.
+[consulta_012] needs_review · cursos · fuentes: cursos
+    Derivada al área humana: La consulta es ambigua porque no especifica a cuál de los cursos se refiere.
+[consulta_016] omitida: ya está resolved.
+[consulta_017] omitida: ya está resolved.
+[consulta_018] omitida: ya está resolved.
+[consulta_019] omitida: ya está needs_review.
+[consulta_020] omitida: ya está resolved.
+[consulta_021] needs_review · inscripciones · fuentes: inscripciones
+    Derivada al área humana: La documentación indica que no hay información publicada sobre pagos en cuotas para actividades que tuvieran costo.
+[consulta_022] omitida: ya está resolved.
+[consulta_023] omitida: ya está needs_review.
+[consulta_024] omitida: ya está needs_review.
+[consulta_025] omitida: ya está resolved.
+[consulta_026] omitida: ya está resolved.
+[consulta_027] omitida: ya está resolved.
+Resumen: 24 consultas · 7 resueltas · 6 derivadas · 0 errores · 11 omitidas
+Estado guardado en: D:\Proyecto utec\centro-horizonte\data\state.json
