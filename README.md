@@ -44,55 +44,68 @@ Responsabilidades y decisiones: [`docs/diseno.md`](docs/diseno.md).
 
 - Docker Desktop con Compose v2 (para n8n).
 - Python 3.11 o posterior, fuera del contenedor.
-- Clave de Gemini API (capa gratuita) y credencial configurada en n8n.
+- Git, para clonar el repositorio.
+- Clave de Gemini API (capa gratuita). `preparar.py` la pide y la guarda cifrada
+  en n8n; no se escribe en el repositorio.
 
 ## Puesta en marcha
 
-### 1. n8n
+### 1. Clonar y preparar (recomendado)
+
+Con Docker Desktop abierto y Python 3.11 o posterior instalado:
+
+```text
+git clone https://github.com/abigailrey/Proyecto-final-.git
+cd Proyecto-final-
+python preparar.py
+```
+
+`preparar.py` hace todo lo que no requiere decisiones:
+
+1. Comprueba Docker y levanta n8n con `docker compose up -d --wait`.
+2. Crea `config.json` a partir del ejemplo, apuntando al Webhook.
+3. Pide la clave de Gemini sin mostrarla en pantalla y la guarda cifrada como
+   credencial de n8n (no se escribe en el repositorio).
+4. Importa `workflow.json`, lo activa y espera a que la URL de producción
+   responda.
+5. Con `--probar`, envía una consulta real para confirmar que Gemini responde.
+
+La primera vez n8n pide crear la **cuenta local** (es distinta de la de Google).
+El script se detiene ahí: se crea en <http://localhost:5678> y se vuelve a
+ejecutar. En la segunda ejecución queda todo listo.
+
+```text
+python preparar.py --probar
+```
+
+### 2. Alternativa manual
+
+Si se prefiere hacerlo a mano:
 
 ```text
 docker compose up -d --wait
 docker compose ps
 ```
 
-Verificar versión y documentación montada:
+1. Abrir <http://localhost:5678>, crear la cuenta local y agregar una credencial
+   de **Google Gemini** con la clave personal.
+2. En n8n: **Workflows → Create Workflow → ⋯ → Import from File** y elegir
+   `workflow.json`.
+3. Abrir el nodo **Gemini**, seleccionar la credencial y guardar.
+4. Activar el workflow con el interruptor **Active**.
+5. Copiar la configuración:
 
 ```text
-docker compose exec n8n n8n --version
-docker compose exec n8n ls -l /files/knowledge/knowledge_base.md
+copy config.example.json config.json
 ```
-
-Abrir <http://localhost:5678>, crear la cuenta local y agregar una credencial de
-**Google Gemini** con la clave personal. La clave no se guarda en el repositorio.
-
-### 2. Workflow
-
-El workflow ya está construido en `workflow.json` (siete nodos y el prompt
-embebido). Para reproducirlo en una instalación nueva:
-
-1. En n8n: **Workflows → Create Workflow → ⋯ → Import from File** y elegir
-   `workflow.json`.
-2. Abrir el nodo **Gemini**, seleccionar la credencial creada en el paso anterior
-   y guardar.
-3. Activar el workflow con el interruptor **Active**.
 
 La URL de producción es `http://127.0.0.1:5678/webhook/consultas`. Sin el
 workflow activo esa URL responde 404; la URL `/webhook-test/...` solo funciona
 mientras se usa el botón de prueba del editor.
 
-El prompt editable está en `tools/prompt.txt` y se embebe en el JSON con:
-
-```text
-python tools/build_workflow.py
-```
-
-Después de regenerar hay que volver a importar `workflow.json`.
-
-### 3. Configuración de Python
-
-```text
-copy config.example.json config.json
-```
+El prompt editable está en `tools/prompt.txt` y se embebe en el JSON con
+`python tools/build_workflow.py`; después de regenerar hay que volver a importar
+`workflow.json`.
 
 `config.json` (ignorado por git) debe apuntar a la URL de producción:
 
@@ -107,7 +120,7 @@ copy config.example.json config.json
 Las rutas relativas se resuelven respecto del directorio del archivo de
 configuración.
 
-### 4. Ejecución
+### 3. Ejecución
 
 ```text
 python processor.py
@@ -123,7 +136,7 @@ Salida esperada por consulta:
 Cada ejecución guarda `data/state.json`. Volver a ejecutar con el mismo inbox no
 reenvía las consultas finalizadas; los `error` se reintentan una vez por corrida.
 
-### 5. Bot por terminal
+### 4. Bot por terminal
 
 Para conversar con el bot, sin crear archivos:
 
@@ -233,6 +246,7 @@ resultados en `docs/pruebas.md`, sección E.
 ## Estructura
 
 ```text
+preparar.py             alta automática: n8n, config, credencial y workflow
 processor.py            procesador por lotes
 bot.py                  bot interactivo por terminal
 http_client.py          transporte HTTP provisto por el starter

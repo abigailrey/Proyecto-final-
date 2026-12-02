@@ -5,6 +5,16 @@ integrador. Duración objetivo: **10–12 minutos**, con 5 minutos de demo real.
 
 ## Antes de empezar (checklist de 2 minutos)
 
+Si es una PC nueva, primero:
+
+```text
+git clone https://github.com/abigailrey/Proyecto-final-.git
+cd Proyecto-final-
+python preparar.py --probar
+```
+
+Para el día de la demo:
+
 ```text
 docker compose up -d --wait
 docker compose ps
@@ -17,6 +27,8 @@ curl http://127.0.0.1:5678/healthz
 - [ ] `config.json` apunta a `http://127.0.0.1:5678/webhook/consultas`.
 - [ ] `python bot.py --once "¿Qué cursos ofrece?"` responde con fuentes.
 - [ ] Las 23 pruebas automáticas pasan.
+- [ ] Si algo se desconfiguró, `python preparar.py` lo vuelve a dejar listo sin
+      perder el estado de las consultas.
 - [ ] Hay conexión a internet y cuota disponible (no ejecutar 15 consultas
       seguidas: el límite gratuito es 15 por minuto).
 - [ ] Terminal con fuente grande y `data/state.json` cerrado en el editor.

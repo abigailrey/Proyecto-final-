@@ -1,0 +1,110 @@
+Verificación del alta automática — 2026-12-02
+
+Clon limpio del repositorio en una carpeta temporal, con el proyecto Docker
+"ch-alta" y el puerto 5682 para no interferir con el entorno real. Se usó la
+clave de Gemini del proyecto; la clave no aparece en esta evidencia.
+
+1) Primera ejecución: n8n arranca y el script se detiene para crear la cuenta
+   local, porque todavía no existe.
+
+Preparación del Centro Horizonte
+Carpeta: C:\Users\noiss\AppData\Local\Temp\opencode\ch-alta
+
+== Comprobando Docker
+   OK: Docker y Docker Compose responden
+
+== Levantando n8n (la primera vez puede tardar un minuto)
+   OK: n8n responde en http://127.0.0.1:5682
+
+Falta crear la cuenta local de n8n (es distinta de la de Google).
+1. Abrí http://127.0.0.1:5682 en el navegador.
+2. Completá el formulario de la primera vez y guardá el correo y la contraseña.
+3. Volvé a ejecutar: python preparar.py
+
+2) Cuenta local creada desde la web; segunda ejecución, con la clave de Gemini.
+
+Preparación del Centro Horizonte
+Carpeta: C:\Users\noiss\AppData\Local\Temp\opencode\ch-alta
+
+== Comprobando Docker
+   OK: Docker y Docker Compose responden
+
+== Levantando n8n (la primera vez puede tardar un minuto)
+   OK: n8n responde en http://127.0.0.1:5682
+
+== Preparando config.json
+   OK: config.json creado a partir del ejemplo (no se sube a git)
+
+== Guardando la credencial de Gemini
+   OK: credencial 'Google Gemini(PaLM) Api account' guardada y cifrada por n8n
+
+== Importando el workflow
+   OK: workflow importado (S7FtVqYDNJVBpgHp)
+
+== Activando el workflow
+   OK: workflow activo y Webhook disponible
+
+== Probando una consulta real contra Gemini
+   OK: respuesta: El curso de Programación Inicial dura ocho semanas.
+
+Todo listo.
+  n8n:     http://127.0.0.1:5682
+  Webhook: http://127.0.0.1:5682/webhook/consultas
+  Credencial de Gemini configurada y workflow activo.
+
+Probalo con:
+  python bot.py
+  python bot.py --once "¿Qué cursos ofrece el Centro Horizonte?"
+  python -m unittest discover -s tests -p "test_*.py"
+
+3) Tercera ejecución con --sin-clave: conserva el workflow ya importado y no
+   toca la credencial existente.
+
+Preparación del Centro Horizonte
+Carpeta: C:\Users\noiss\AppData\Local\Temp\opencode\ch-alta
+
+== Comprobando Docker
+   OK: Docker y Docker Compose responden
+
+== Levantando n8n (la primera vez puede tardar un minuto)
+   OK: n8n responde en http://127.0.0.1:5682
+
+== Preparando config.json
+   OK: config.json ya estaba listo
+
+   Sin clave: se conserva el workflow ya importado (S7FtVqYDNJVBpgHp).
+
+== Activando el workflow
+   OK: workflow activo y Webhook disponible
+
+Todo listo.
+  n8n:     http://127.0.0.1:5682
+  Webhook: http://127.0.0.1:5682/webhook/consultas
+  Revisá que el nodo Gemini tenga una credencial seleccionada antes de usar el bot.
+
+Probalo con:
+  python bot.py
+  python bot.py --once "¿Qué cursos ofrece el Centro Horizonte?"
+  python -m unittest discover -s tests -p "test_*.py"
+
+4) Bot en el clon recién preparado.
+
+== Bot en el clon recién preparado ==
+El Centro Horizonte ofrece el curso Programación Inicial, que dura ocho semanas; Herramientas Digitales, con una duración de seis semanas; y Seguridad Digital Cotidiana, que dura cuatro semanas.
+
+Fuentes: cursos
+
+5) Pruebas automáticas del clon.
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.049s
+
+OK
+
+6) Consulta derivada después de la tercera ejecución: la credencial sigue
+   asociada al workflow.
+
+No tengo información suficiente en la documentación para responder.
+Derivo tu consulta al área humana.
+Motivo: La documentación no incluye información sobre becas o descuentos para los cursos.
+Fuentes consultadas: inscripciones

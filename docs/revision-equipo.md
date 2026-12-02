@@ -25,7 +25,10 @@ artefacto, no solo el propio.
 ### Alejo Fernández — Python y entorno
 
 - [ ] Clonar el repositorio en una carpeta vacía y seguir el README desde cero.
-- [ ] Ejecutar `python -m py_compile processor.py bot.py http_client.py`.
+- [ ] Ejecutar `python preparar.py` desde el clon y comprobar que deja el
+      workflow activo; repetirlo sin clave y verificar que no pierde la
+      credencial.
+- [ ] Ejecutar `python -m py_compile preparar.py processor.py bot.py http_client.py`.
 - [ ] Ejecutar `python -m unittest discover -s tests -p "test_*.py"`: 23 OK.
 - [ ] Ejecutar el mock en modo `ok` y comprobar 12 resueltas; repetir y comprobar
       12 omitidas.
@@ -39,6 +42,7 @@ artefacto, no solo el propio.
 ### Estela Barreto — n8n, prompt y Gemini
 
 - [ ] Importar `workflow.json` en un n8n limpio y seleccionar la credencial.
+      Puede hacerse con `python preparar.py` o a mano desde el editor.
 - [ ] Revisar `tools/prompt.txt`: política, límites y esquema de seis campos.
 - [ ] Ejecutar una consulta resuelta y una derivada; comparar con la
       documentación.

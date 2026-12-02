@@ -144,6 +144,7 @@ mostrar la clave).
 ## Lista de entrega
 
 - [x] `README.md`
+- [x] `preparar.py`
 - [x] `processor.py`
 - [x] `bot.py`
 - [x] `http_client.py`
@@ -158,6 +159,8 @@ mostrar la clave).
 - [x] `docs/guia-uso.md`
 - [x] `presentacion/README.md`
 
-Estado al 2/12: los artefactos están completos y la integración funciona. Queda
-el ensayo con las tres integrantes y la publicación en el repositorio, que se
-verifica desde una copia limpia.
+Estado al 2/12: los artefactos están completos y la integración funciona. El alta
+desde un clon limpio quedó automatizada en `preparar.py` y verificada en un
+proyecto Docker aparte (`docs/evidencias/alta_automatica.txt`). Queda el ensayo
+con las tres integrantes y la publicación en el repositorio, que se verifica
+desde una copia limpia.

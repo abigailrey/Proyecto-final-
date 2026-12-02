@@ -19,6 +19,7 @@ Son archivos de solo lectura para la defensa; el estado activo es
 | `estado_casos_extra_final.json` | Después del prompt v5 | 27 entradas: 16 `resolved` y 11 `needs_review` |
 | `bot_prompt_v5.txt` | 2026-12-02, bot contra n8n real | Una consulta resuelta con fuentes y una derivada con el aviso al área humana |
 | `bot_interactivo.txt` | 2026-12-02, modo conversación | Pregunta escrita por entrada estándar, respuesta con fuentes y salida con `salir` |
+| `alta_automatica.txt` | 2026-12-02, clon limpio con proyecto Docker aparte | Primera ejecución, alta con clave, reejecución sin clave, bot y pruebas: `preparar.py` deja todo funcionando |
 
 Cómo se generaron:
 

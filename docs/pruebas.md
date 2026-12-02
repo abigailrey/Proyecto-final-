@@ -229,6 +229,36 @@ Las pruebas del bot están automatizadas en `tests/test_bot.py` (8 pruebas). El
 total del proyecto es **23 pruebas automáticas**, todas OK. Las conversaciones se
 registran en `data/terminal_log.jsonl`, que está ignorado por git.
 
+## G. Alta automática desde un clon limpio
+
+`preparar.py` automatiza la puesta en marcha: comprueba Docker, levanta n8n, crea
+`config.json`, guarda la credencial de Gemini, importa el workflow, lo activa y
+espera a que el Webhook responda.
+
+Se verificó con un clon limpio del repositorio en una carpeta temporal y un
+proyecto Docker aparte (`ch-alta`, puerto 5682) para no interferir con el entorno
+real. La salida completa está en `docs/evidencias/alta_automatica.txt`.
+
+| Paso | Situación | Resultado observado |
+|---|---|---|
+| 1 | Primera ejecución, sin cuenta local de n8n | n8n arranca y el script se detiene pidiendo crear la cuenta |
+| 2 | Cuenta creada; ejecución con la clave de Gemini | Credencial guardada, workflow importado y activo, consulta real resuelta |
+| 3 | Tercera ejecución con `--sin-clave` | Conserva el workflow y la credencial; el bot sigue respondiendo |
+| 4 | Bot en el clon recién preparado | Tres cursos con duraciones y `Fuentes: cursos` |
+| 5 | Pruebas automáticas del clon | 23 pruebas OK |
+| 6 | Consulta sin información tras la tercera ejecución | Deriva al área humana y mantiene la credencial |
+
+Durante la prueba aparecieron dos fallas del propio script, ya corregidas:
+
+- La verificación posterior al reinicio llegaba antes de que n8n registrara la
+  URL de producción y devolvía 404. Ahora se consulta la URL hasta que responde
+  como Webhook activo (`esperar_webhook`).
+- Una segunda ejecución sin clave volvía a importar el workflow sin credencial y
+  la perdía. Ahora, si el workflow ya existe y no hay clave nueva, se conserva.
+
+La clave de Gemini nunca se escribe en el repositorio: se pasa al contenedor, se
+importa cifrada y el archivo temporal se elimina.
+
 ## Limitaciones
 
 - La capa gratuita permite **15 solicitudes por minuto** por modelo. Una corrida
@@ -245,7 +275,10 @@ registran en `data/terminal_log.jsonl`, que está ignorado por git.
 ## Reproducción
 
 ```text
-docker compose up -d --wait
+git clone https://github.com/abigailrey/Proyecto-final-.git
+cd Proyecto-final-
+python preparar.py        # la primera vez pide crear la cuenta local de n8n
+python preparar.py        # luego pide la clave de Gemini y deja todo activo
 python tests/probar_webhook.py
 python bot.py             # conversación por terminal; 'salir' para terminar
 python bot.py --once "¿Qué cursos ofrece el Centro Horizonte?"

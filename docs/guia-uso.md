@@ -7,12 +7,67 @@ código. Está pensada para que Abigail y Estela puedan probarlo y explicarlo.
 
 - Docker Desktop abierto y funcionando.
 - Python 3.11 o posterior.
-- El repositorio clonado y una credencial de Gemini creada en n8n.
+- Git, para clonar el repositorio.
+- Una clave personal de Gemini (capa gratuita), que se pide una sola vez.
 - Conexión a internet para la primera ejecución (Gemini).
 
-## 2. Levantar n8n (una vez por sesión)
+## 2. Instalar desde cero (una sola vez)
 
-Desde la carpeta del proyecto:
+```text
+git clone https://github.com/abigailrey/Proyecto-final-.git
+cd Proyecto-final-
+python preparar.py
+```
+
+El script levanta n8n, crea `config.json`, guarda la credencial de Gemini,
+importa el workflow y lo activa. La primera vez se detiene para que creen la
+**cuenta local de n8n** (es distinta de la de Google):
+
+1. Abrir <http://localhost:5678>.
+2. Completar el formulario de la primera vez y guardar el correo y la
+   contraseña.
+3. Volver a ejecutar `python preparar.py`.
+
+En esa segunda ejecución pide la clave de Gemini sin mostrarla en pantalla y
+termina con:
+
+```text
+Todo listo.
+  Credencial de Gemini configurada y workflow activo.
+```
+
+Para comprobar de punta a punta, con una consulta real:
+
+```text
+python preparar.py --probar
+```
+
+La clave no se escribe en el repositorio: queda cifrada dentro de n8n. Si alguna
+vez hay que volver a ejecutar el script, no rompe nada: conserva `config.json` y
+actualiza el mismo workflow. Para no volver a pegar la clave, se puede usar:
+
+```text
+python preparar.py --sin-clave
+```
+
+### Si algo no se puede automatizar
+
+El script no pudo importar la credencial (por ejemplo, porque se usó
+`--sin-clave`), o se prefiere hacerlo a mano:
+
+1. Abrir <http://localhost:5678>.
+2. **Workflows → Create Workflow → ⋯ → Import from File** y elegir
+   `workflow.json`.
+3. Abrir el nodo **Gemini** y elegir la credencial
+   **Google Gemini(PaLM) Api account** o crear una nueva con la clave.
+4. Guardar y activar el workflow con el interruptor **Active**.
+
+La URL de producción es `http://127.0.0.1:5678/webhook/consultas`. Si el workflow
+no está activo, esa URL devuelve 404.
+
+### Volver a levantar n8n en otra sesión
+
+La instalación queda guardada. Alcanza con:
 
 ```text
 docker compose up -d --wait
@@ -20,27 +75,6 @@ docker compose ps
 ```
 
 Tiene que aparecer el contenedor `centro-horizonte-n8n-1` como `healthy`.
-Después abrir <http://localhost:5678>.
-
-### Importar el workflow
-
-1. **Workflows → Create Workflow → ⋯ → Import from File**.
-2. Elegir `workflow.json`.
-3. Abrir el nodo **Gemini** y seleccionar la credencial
-   **Google Gemini(PaLM) Api account**.
-4. Guardar y activar el workflow con el interruptor **Active**.
-
-La URL de producción es `http://127.0.0.1:5678/webhook/consultas`. Si el workflow
-no está activo, esa URL devuelve 404.
-
-### Configurar Python
-
-```text
-copy config.example.json config.json
-```
-
-`config.json` ya viene apuntando a la URL de producción. No se sube al
-repositorio porque puede contener datos locales.
 
 ## 3. Usar el bot por terminal
 
@@ -146,11 +180,13 @@ Cada una puede usar esta secuencia:
 
 | Síntoma | Causa probable | Solución |
 |---|---|---|
-| `HTTP 404` | Workflow inactivo | Activarlo en n8n |
+| `preparar.py` dice «Docker no está iniciado» | Docker Desktop cerrado | Abrirlo, esperar «Running» y reintentar |
+| `preparar.py` se detiene para crear la cuenta | Es la primera vez | Crear la cuenta en <http://localhost:5678> y volver a ejecutar |
+| `HTTP 404` | Workflow inactivo | Ejecutar `python preparar.py` o activarlo en n8n |
 | `HTTP 500` + «model not found» | El modelo no está disponible en la cuenta | Revisar el modelo en el nodo Gemini |
 | `HTTP 500` + `429` o «quota» | Límite de 15 solicitudes por minuto | Esperar 65 s y reintentar |
 | «Credential not set» | Falta seleccionar la credencial | Abrir el nodo Gemini y guardar la credencial |
-| `No se encontró config.json` | Falta copiar la configuración | `copy config.example.json config.json` |
+| `No se encontró config.json` | Falta la configuración | `python preparar.py` o `copy config.example.json config.json` |
 | El bot no responde | n8n está apagado | `docker compose up -d --wait` |
 
 ## 8. Reglas para no romper la entrega
@@ -166,6 +202,7 @@ Cada una puede usar esta secuencia:
 
 ## 9. Checklist para mostrar el sistema
 
+- [ ] Clonaron el repositorio y `python preparar.py` terminó con «Todo listo».
 - [ ] n8n está `healthy` y el workflow está activo.
 - [ ] `python bot.py` responde una consulta con fuentes.
 - [ ] `python bot.py` deriva una consulta sin información.

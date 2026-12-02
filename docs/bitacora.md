@@ -266,3 +266,50 @@ Acuerdos iniciales:
   2. Revisar `docs/guia-uso.md` y `docs/revision-equipo.md` (Abigail y Estela).
   3. Ensayar la demo con una consulta resuelta, una derivada y un fallo
      recuperado (equipo).
+
+### 2026-12-02 — Sesión 6: alta automática desde el clon
+
+- **Participantes:** Alejo Fernández (implementación y verificación); revisión de
+  Abigail Rey y Estela Barreto pendiente.
+- **Propósito:** que cualquier integrante pueda ver el sistema en su PC con el
+  mínimo de pasos: clonar y ejecutar un comando, sin importar archivos ni editar
+  configuración a mano.
+- **Cambios realizados y evidencia asociada:**
+  - Se agregó `preparar.py`, que comprueba Docker, levanta n8n, crea
+    `config.json`, guarda la credencial de Gemini cifrada, importa y activa
+    `workflow.json`, y espera a que el Webhook responda.
+  - La única intervención manual es crear la cuenta local de n8n la primera vez
+    y pegar la clave de Gemini cuando el script la pide.
+  - Se fijó el nombre del proyecto Compose para que el contenedor y el volumen
+    tengan un nombre estable (`centro-horizonte-n8n-1`).
+  - Se actualizaron README, `docs/guia-uso.md`, `docs/pruebas.md` (sección G),
+    `docs/plan-de-trabajo.md`, `docs/revision-equipo.md`, la presentación y el
+    inventario de evidencias.
+- **Decisiones y motivos:**
+  - La clave se pide por teclado, se copia al contenedor y se importa cifrada;
+    nunca se escribe en el repositorio ni en un archivo versionado.
+  - El script es idempotente: si el workflow ya existe, lo actualiza; si no hay
+    clave nueva, conserva la credencial existente.
+  - Se prefirió un script en Python estándar antes que un `.bat` o `.ps1` para
+    que funcione igual en Windows, Linux y macOS.
+- **Dificultades y cómo se investigaron:**
+  - Después de activar el workflow, n8n tarda unos segundos en registrar la URL
+    de producción y la primera consulta recibía 404. Se agregó una espera que
+    consulta el Webhook hasta que responde como activo.
+  - Una segunda ejecución sin clave reimportaba el workflow sin credencial y la
+    perdía. Se cambió para conservar el workflow existente en ese caso.
+  - La salida redirigida se escribía en la codificación local; se forzó UTF-8,
+    como en `bot.py` y `processor.py`.
+- **Uso de IA y cómo se verificó:** el script y los textos se generaron con
+  asistencia de IA. Se verificaron con un clon limpio en una carpeta temporal y
+  un proyecto Docker aparte (`ch-alta`, puerto 5682), sin tocar el entorno real:
+  primera ejecución, alta con clave, consulta real resuelta, reejecución sin
+  clave, bot y 23 pruebas. La salida completa está en
+  `docs/evidencias/alta_automatica.txt`.
+- **Material generado que se corrigió o descartado:** se descartó pedir la clave
+  por argumento de línea de comandos (queda en el historial) como opción
+  principal; se mantiene la variable de entorno y el ingreso oculto.
+- **Próximos pasos y responsables:**
+  1. Probar `python preparar.py` en las PCs de Abigail y Estela (ellas).
+  2. Confirmar que pueden explicar qué hace cada paso del script (equipo).
+  3. Ensayar la demo completa con el entorno recién preparado (equipo).
