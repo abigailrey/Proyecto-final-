@@ -40,7 +40,7 @@ borrarlo antes de empezar esa parte.
 
 ## Guion
 
-### 1. Problema y alcance — 1 min (Abigail Rey)
+### 1. Problema y alcance — 1 min
 
 Centro Horizonte recibe consultas administrativas. Algunas se responden con la
 documentación institucional; otras son ambiguas, piden datos que no están
@@ -50,7 +50,7 @@ deriva a una persona, y nunca inventa.
 Aclarar lo que **no** hace: no usa RAG, embeddings, agentes, base de datos,
 correo ni interfaz gráfica. Es un prototipo local con datos sintéticos.
 
-### 2. Arquitectura y decisiones — 2 min (Abigail Rey)
+### 2. Arquitectura y decisiones — 2 min
 
 ```text
 bot.py (terminal) ─┐
@@ -71,7 +71,7 @@ Decisiones para justificar: por qué el estado guarda `error` y no
 una fuente inválida o duplicada se descarta; por qué el prompt se genera desde
 `tools/prompt.txt`.
 
-### 3. Demostración — 5 min (Alejo Fernández y Estela Barreto)
+### 3. Demostración — 5 min
 
 **a) Consulta resuelta.** Abrir el bot:
 
@@ -128,7 +128,7 @@ resolvió, sin tocar las demás.
 procesadas y mostrar el resumen: **12 omitidas, 0 solicitudes**. Abrir
 `data/state.json` y mostrar una entrada `resolved` y una `needs_review`.
 
-### 4. Pruebas y mejora — 2 min (Abigail Rey)
+### 4. Pruebas y mejora — 2 min
 
 - Línea de base de las 12 públicas: 9 resueltas y 3 derivadas.
 - Primer problema: `consulta_011` («¿Habrá cursos presenciales en enero de 2027?»)
@@ -149,24 +149,29 @@ procesadas y mostrar el resumen: **12 omitidas, 0 solicitudes**. Abrir
   HTTP 500, JSON inválido, contrato roto, estado corrupto y reintento. Todos en
   `docs/pruebas.md`, sección A.
 
-### 5. Cierre — 1 min (Estela Barreto)
+### 5. Cierre — 1 min
 
 - Limitaciones: ejecución manual, cuota gratuita de 15 solicitudes por minuto,
   categoría de la primera pregunta en consultas multi-tema.
 - Próximos pasos: espera automática ante 429, más casos de prueba y revisión
   humana de las derivaciones.
 
-## Reparto de la exposición
+## Orden de la exposición
 
-| Bloque | Expone |
+El orden de abajo es solo para la demo: los tres participamos en todas las
+etapas (diseño, código, workflow, prompt, pruebas y documentación), así que
+cualquiera puede presentar cualquier bloque y los turnos se pueden cambiar sin
+avisar.
+
+| Bloque | Presenta en la demo |
 |---|---|
 | Problema, diseño y decisiones | Abigail Rey |
 | Procesador Python y persistencia | Alejo Fernández |
 | Workflow n8n, prompt y Gemini | Estela Barreto |
 | Pruebas, mejora y cierre | Abigail Rey y Estela Barreto |
 
-Todos deben poder explicar cualquier artefacto: si una pregunta cae fuera del
-bloque asignado, la responde quien lo haya trabajado y luego se complementa.
+Si una pregunta cae fuera del turno, la responde quien la tenga más fresca y
+después se complementa entre los tres.
 
 ## Comandos de respaldo
 
@@ -194,4 +199,4 @@ python -m unittest discover -s tests -p "test_*.py"
 | ¿Por qué se deriva la 015? | Porque pide servicios que la institución no presta; la política indica derivar lo que está fuera del alcance. |
 | ¿Qué diferencia hay entre el bot y el procesador? | El bot conversa por terminal; el procesador lee archivos y guarda estado. Ambos usan el mismo Webhook y el mismo validador. |
 | ¿Se guardan las conversaciones? | Sí, en `data/terminal_log.jsonl`, que está ignorado por git; se puede desactivar con `--sin-registro`. |
-| ¿Cómo se reparte el trabajo? | Diseño y documentación Abigail; Python y entorno Alejo; n8n y prompt Estela; todos revisan y ensayan. |
+| ¿Cómo se reparte el trabajo? | No hay reparto fijo: los tres pasamos por diseño, código, workflow, prompt, pruebas y documentación, y las responsabilidades fueron rotando. |

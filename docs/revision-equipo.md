@@ -1,15 +1,20 @@
 # Revisión del equipo antes de la entrega
 
-Este documento se completa **después** de que cada integrante revise los
-artefactos. No reemplaza la bitácora: las observaciones y correcciones se anotan
-también en `docs/bitacora.md`, con fecha.
+Este documento se completa **después** de que el equipo revise los artefactos. No
+reemplaza la bitácora: las observaciones y correcciones se anotan también en
+`docs/bitacora.md`, con fecha.
 
 Regla de la defensa: cualquier integrante debe poder explicar cualquier
 artefacto, no solo el propio.
 
-## 1. Revisión por rol
+## 1. Frentes de revisión
 
-### Abigail Rey — coordinación, repositorio y documentación
+Los tres frentes los recorremos entre los tres: no hay un dueño por bloque y
+cualquiera tiene que poder explicar cualquier punto. Para no duplicar lectura,
+cada frente se revisa en una sesión y después se compara lo que encontró cada
+integrante.
+
+### A. Repositorio y documentación
 
 - [ ] Leer `README.md` completo y comprobar que los comandos funcionan.
 - [ ] Revisar `docs/diseno.md`: problema, límites, responsabilidades y las diez
@@ -22,7 +27,7 @@ artefacto, no solo el propio.
       `data/state.json`.
 - [ ] Verificar que el repositorio sea público y que la rama `main` esté al día.
 
-### Alejo Fernández — Python y entorno
+### B. Python y entorno
 
 - [ ] Clonar el repositorio en una carpeta vacía y seguir el README desde cero.
 - [ ] Ejecutar `python preparar.py` desde el clon y comprobar que deja el
@@ -39,7 +44,7 @@ artefacto, no solo el propio.
 - [ ] Probar `bot.py` con una consulta resuelta y una derivada; explicar cómo
       muestra las fuentes y el aviso al área humana.
 
-### Estela Barreto — n8n, prompt y Gemini
+### C. n8n, prompt y Gemini
 
 - [ ] Importar `workflow.json` en un n8n limpio y seleccionar la credencial.
       Puede hacerse con `python preparar.py` o a mano desde el editor.
@@ -51,16 +56,17 @@ artefacto, no solo el propio.
 - [ ] Explicar qué pasa si Gemini falla y por qué no se marca `needs_review`.
 - [ ] Verificar que el workflow activo responda en `/webhook/consultas`.
 
-## 2. Revisión cruzada
+## 2. Segunda pasada
 
-Cada integrante revisa el artefacto principal de otra persona y deja una
-observación concreta (no solo «está bien»).
+Después de la revisión por frentes hacemos una segunda pasada en conjunto sobre
+los mismos artefactos, buscando lo que se pasó por alto la primera vez. La idea
+es que ningún bloque quede revisado por una sola mirada.
 
-| Revisor | Revisa | Fecha | Observación o corrección |
+| Artefacto | Qué se revisó | Observación o corrección | Fecha |
 |---|---|---|---|
-| Abigail Rey | `processor.py` y pruebas | | |
-| Alejo Fernández | `workflow.json` y prompt | | |
-| Estela Barreto | README y diseño | | |
+| `processor.py` y pruebas | Contrato, persistencia, reintento y casos de error | | |
+| `workflow.json` y prompt | Política, fuentes, esquema y regresiones | | |
+| README y diseño | Comandos, enlaces y coherencia con el repositorio | | |
 
 ## 3. Ensayo de la demostración
 
@@ -68,8 +74,8 @@ observación concreta (no solo «está bien»).
 - [ ] Ensayo 2 con preguntas del resto del equipo.
 - [ ] Probar la demo de fallo con el mock, sin depender de internet.
 - [ ] Grabar un video de respaldo de la demo completa.
-- [ ] Confirmar que cada bloque tiene expositor y que todos pueden responder
-      preguntas de cualquier bloque.
+- [ ] Confirmar que cualquier integrante puede presentar cualquier bloque y
+      responder preguntas de todo el recorrido.
 
 ## 4. Cierre
 

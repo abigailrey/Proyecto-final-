@@ -8,13 +8,14 @@ por lotes sobre archivos.
 
 ## Integrantes
 
-| Integrante | Rol |
-|---|---|
-| Abigail Rey | Coordinación, repositorio y documentación |
-| Alejo Fernández | Python y entorno |
-| Estela Barreto | n8n, prompt y Gemini |
+Abigail Rey, Alejo Fernández y Estela Barreto.
 
-Plan por días y reparto detallado: [`docs/plan-de-trabajo.md`](docs/plan-de-trabajo.md).
+Los tres participamos en todas las etapas: diseño, implementación, workflow,
+prompt, pruebas y documentación. El reparto fue rotando según lo que hacía falta;
+no hubo partes cerradas ni “esto le toca a uno”.
+
+Plan por días y organización del equipo:
+[`docs/plan-de-trabajo.md`](docs/plan-de-trabajo.md).
 
 Repositorio: <https://github.com/abigailrey/Proyecto-final->.
 

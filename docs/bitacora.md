@@ -13,16 +13,16 @@ la publicación del repositorio.
 
 ## El equipo y los acuerdos
 
-| Integrante | Rol | Qué tomó cada una |
-|---|---|---|
-| Abigail Rey | Coordinación y documentación | Repositorio, bitácora, README, presentación, control de entregables y revisión de que no se filtraran datos locales |
-| Alejo Fernández | Python y entorno | `processor.py`, `bot.py`, `preparar.py`, validación del contrato, persistencia, Docker y credencial de Gemini |
-| Estela Barreto | n8n y prompt | Workflow, lectura de la base documental, prompt, pruebas de contenido y revisión de las respuestas contra la política |
+El equipo lo formamos Abigail Rey, Alejo Fernández y Estela Barreto. Al principio
+anotamos un reparto tentativo para ordenarnos, pero el trabajo real no fue por
+compartimentos: entre los tres pasamos por el diseño, el código, el workflow, el
+prompt, las pruebas, la documentación y la revisión. Si uno estaba con el
+procesador, otro probaba el workflow; si uno revisaba el prompt, los demás corrían
+las consultas. Las responsabilidades fueron rotando y las decisiones se tomaron en
+conjunto.
 
-Los roles fueron la propuesta inicial y se mantuvieron, pero la regla desde el
-primer día fue que ninguna explicara solo “su” parte. La nota es una sola para el
-equipo y en la defensa pueden preguntar a cualquiera, así que cada una tuvo que
-entender también el trabajo de las demás.
+La nota es una sola para el equipo y en la defensa pueden preguntar a cualquiera,
+así que cada uno tuvo que entender también el trabajo de los demás.
 
 Acuerdos que quedaron fijados en el canal:
 
@@ -37,18 +37,17 @@ Acuerdos que quedaron fijados en el canal:
 
 El canal de Discord fue el centro de la coordinación. Todos los días arrancábamos
 con un mensaje corto: qué había quedado pendiente de la jornada anterior, qué iba
-a hacer cada una y qué necesitaba de las otras. Al cerrar, la última que terminaba
+a hacer cada uno y qué necesitaba de los demás. Al cerrar, quien terminaba último
 dejaba el estado: qué se había probado, qué había fallado y qué quedaba para el
 día siguiente. Esa rutina de check-in y check-out es la que después volcábamos
 acá, con los números y los archivos que la respaldan.
 
-También nos acostumbramos a revisar el trabajo de la otra antes de darlo por
-bueno. No era una firma protocolar: Abigail miraba que el repositorio no tuviera
-rutas locales ni claves y que los números de la documentación coincidieran con
-las evidencias; Estela revisaba el prompt y las respuestas contra la base
-documental; Alejo revisaba que lo que se documentaba se pudiera ejecutar desde
-cero. Cuando alguna encontraba algo, lo escribía en el canal con el caso concreto
-y se corregía antes de seguir.
+También nos acostumbramos a revisar el trabajo de los demás antes de darlo por
+bueno. No era una firma protocolar: en la revisión uno miraba el repositorio y los
+números, otro el prompt y las respuestas contra la base documental, y otro que
+todo se pudiera ejecutar desde cero. Después rotábamos, para que nadie revisara
+siempre lo mismo. Cuando alguien encontraba algo, lo escribía en el canal con el
+caso concreto y se corregía antes de seguir.
 
 Otra regla que nos ahorró discusiones: **si no está en un archivo o en una salida
 de terminal, no se anota como hecho**. Por eso las entradas hablan de
@@ -60,10 +59,10 @@ funcionando”.
 ### 1/12 — Sesión 1: entender el starter y dejar la base
 
 Nos juntamos después de leer la consigna. La primera parte de la reunión fue
-abrir el starter y entender qué venía resuelto y qué teníamos que construir
-nosotras. Revisamos los 25 archivos, verificamos que la extracción del ZIP
-coincidiera con el original (MD5) y armamos la carpeta `centro-horizonte/` sin
-tocar el material de la cátedra.
+abrir el starter y entender qué venía resuelto y qué teníamos que construir.
+Revisamos los 25 archivos, verificamos que la extracción del ZIP coincidiera con
+el original (MD5) y armamos la carpeta `centro-horizonte/` sin tocar el material
+de la cátedra.
 
 **Qué hicimos.** Esa misma tarde quedó el esqueleto de `processor.py`: lectura de
 `config.json`, recorrido del inbox en orden, validación del contrato de seis
@@ -181,7 +180,7 @@ cada vez que tocábamos el prompt, no solo el caso que estábamos mirando.
 
 **Cómo lo verificamos.** Comparamos cada respuesta con `knowledge_base.md`, una
 por una, y guardamos los estados antes y después en
-`docs/evidencias/estado_linea_base.json` y `estado_final.json`. Las tres
+`docs/evidencias/estado_linea_base.json` y `estado_final.json`. Entre los tres
 revisamos las respuestas derivadas para confirmar que el motivo tuviera sentido y
 que las fuentes citadas existieran.
 
@@ -220,8 +219,8 @@ coincidiera con la tabla del informe.
 
 **Cómo lo verificamos.** Corrimos el clon real, comparamos los conteos (12
 resueltas, luego 12 omitidas), revisamos la lista de archivos versionados y
-buscamos claves o rutas locales. Abigail quedó a cargo de esa revisión y de que
-los enlaces del README apuntaran a archivos que existieran.
+buscamos claves o rutas locales. Confirmamos además que los enlaces del README
+apuntaran a archivos que existieran.
 
 **Uso de IA.** La revisión de archivos, el chequeo de secretos y el guion de la
 prueba desde el clon se hicieron con asistencia. Todo se verificó ejecutando el
@@ -276,13 +275,13 @@ asistencia. Lo que no delegamos fue la verificación: cada cambio se ejecutó, s
 comparó contra la base y se repitió el conjunto completo. El prompt v4 sin la
 regla de casos excepcionales se descartó porque rompía la `005`.
 
-**Para la próxima.** Que las tres puedan instalarlo sin ayuda.
+**Para la próxima.** Que cualquier integrante pueda instalarlo sin ayuda.
 
 ### 2/12 — Sesión 6: que cualquiera lo pueda instalar
 
 Hasta acá, para probar el sistema había que importar el workflow a mano, crear la
 credencial y copiar la configuración. Nos pareció demasiada fricción para la
-defensa y para que Abigail y Estela lo probaran en sus PCs, así que escribimos
+defensa y para que cada integrante lo pudiera probar en su PC, así que escribimos
 `preparar.py`.
 
 **Qué hace.** Comprueba Docker, levanta n8n con `docker compose up -d --wait`,
@@ -315,42 +314,41 @@ siguió respondiendo. La salida completa quedó en
 **Uso de IA.** El script y los textos se generaron con asistencia. Se probaron
 ejecutando el flujo completo en el clon aislado, no leyendo el código.
 
-**Para la próxima.** Que Abigail y Estela lo corran en sus PCs y anoten qué
-vieron.
+**Para la próxima.** Que cada integrante lo corra en su PC y anote qué vio.
 
 ### 3/12 — Sesión 7: revisión cruzada y cierre técnico
 
-Nos juntamos con una lista corta: cada una revisaba el artefacto de otra y
-anotaba una observación concreta, no un “está bien”. La idea era encontrar antes
-de la entrega lo que un lector externo iba a ver.
+Nos juntamos con una lista corta: revisar entre los tres lo que un lector externo
+iba a ver. No fue “cada uno lo suyo”: los tres habíamos tocado el repositorio, el
+workflow y las pruebas durante la semana, así que nos repartimos los frentes solo
+para no duplicar la lectura y después comparamos lo que había encontrado cada uno.
 
-**Abigail — repositorio y documentación.** Revisó el README contra el repo y
-confirmó los conteos que se repiten en la documentación: 12 consultas del
-starter, 15 casos propios, 27 en el estado, 23 pruebas y 8+4 / 8+7 en los
-resultados. Verificó que no hubiera `config.json`, `data/state.json` ni claves
-versionadas, y que los enlaces de la documentación apuntaran a archivos
-existentes. Lo que encontró fue más de proceso que de código: la bitácora tenía
-cinco sesiones con “revisión pendiente” y `docs/revision-equipo.md` seguía sin
-marcar, así que la entrega no estaba tan cerrada como parecía. Se escribieron las
-sesiones de revisión y se dejó el plan de capturas; el registro de revisión quedó
-para completar y firmar el 5/12. Lo que quedó flojo fue la evidencia visual: hoy
-las pruebas están en texto y JSON, pero faltan capturas de la terminal, del
-workflow activo y del nodo Gemini sin la clave a la vista. Quedó a su cargo antes
-del 10/12.
+**Repositorio y documentación.** Encontramos que la bitácora tenía cinco sesiones
+con “revisión pendiente” y que `docs/revision-equipo.md` seguía sin marcar, así
+que la entrega no estaba tan cerrada como parecía. También confirmamos los conteos
+que se repiten en la documentación: 12 consultas del starter, 15 casos propios, 27
+en el estado, 23 pruebas y 8+4 / 8+7 en los resultados. Verificamos que no hubiera
+`config.json`, `data/state.json` ni claves versionadas, y que los enlaces de la
+documentación apuntaran a archivos existentes. Se escribieron las sesiones de
+revisión y se dejó el plan de capturas; el registro de revisión quedó para
+completar y firmar el 5/12. Lo que quedó flojo fue la evidencia visual: hoy las
+pruebas están en texto y JSON, pero faltan capturas de la terminal, del workflow
+activo y del nodo Gemini sin la clave a la vista. Lo dejamos anotado para resolver
+antes del 10/12 entre los tres.
 
-**Estela — n8n, prompt y contenido.** Revisó el prompt contra la política: las
-siete categorías, las cinco fuentes válidas y el detalle de que `horarios` es
-categoría pero no fuente. Confirmó que la `005` se resuelve y la `021` se deriva
-con el prompt v5, y que las respuestas derivadas explican el motivo. Revisó los
-15 casos propios y no encontró regresiones nuevas en el conjunto público.
-También verificó que el workflow estuviera activo y que la URL de producción
-fuera la correcta, no la de prueba.
+**n8n, prompt y contenido.** Revisamos el prompt contra la política: las siete
+categorías, las cinco fuentes válidas y el detalle de que `horarios` es categoría
+pero no fuente. Confirmamos que la `005` se resuelve y la `021` se deriva con el
+prompt v5, y que las respuestas derivadas explican el motivo. Repasamos los 15
+casos propios y no encontramos regresiones nuevas en el conjunto público. También
+verificamos que el workflow estuviera activo y que la URL de producción fuera la
+correcta, no la de prueba.
 
-**Alejo — cierre técnico.** Hizo la auditoría final del repositorio y de la
-instalación. Encontró que `preparar.py --probar` enviaba la consulta de prueba
-con `urllib` en lugar de `call_n8n`, así que lo cambió para que haya un solo
-transporte hacia el Webhook, igual que en el bot y el procesador. También
-comprobó que el contenedor levantara después de un reinicio de la máquina y que
+**Cierre técnico.** Hicimos la auditoría final del repositorio y de la instalación.
+Encontramos que `preparar.py --probar` enviaba la consulta de prueba con `urllib`
+en lugar de `call_n8n`, así que lo cambiamos para que haya un solo transporte
+hacia el Webhook, igual que en el bot y el procesador. También comprobamos que el
+contenedor levantara después de un reinicio de la máquina y que
 `preparar.py --sin-clave` conservara la credencial. Las 23 pruebas siguieron
 pasando.
 
@@ -359,9 +357,9 @@ revisión pendiente; el uso de `call_n8n` en la verificación; y la confirmació
 los conteos. El cambio de código quedó en el commit `e36fa3f`, publicado en
 `main`. El registro de revisión quedó para completar y firmar el 5/12.
 
-**Lo que quedó pendiente.** Las capturas de Abigail, la prueba de las dos en sus
-PCs, las firmas de `docs/revision-equipo.md` y el ensayo de la demo. Nada de eso
-es código: es la parte que se evalúa en la defensa y en la bitácora.
+**Lo que quedó pendiente.** Las capturas, la prueba del alta en la PC de cada
+integrante, las firmas de `docs/revision-equipo.md` y el ensayo de la demo. Nada
+de eso es código: es la parte que se evalúa en la defensa y en la bitácora.
 
 ## Estado del proyecto al 3/12
 
@@ -381,32 +379,31 @@ es código: es la parte que se evalúa en la defensa y en la bitácora.
 
 | Fecha | Qué | Quién |
 |---|---|---|
-| 4/12 | Probar `preparar.py` y el bot en las PCs de Abigail y Estela; guardar capturas | Abigail y Estela |
+| 4/12 | Probar `preparar.py` y el bot en la PC de cada integrante; guardar capturas | Equipo |
 | 5/12 | Completar y firmar `docs/revision-equipo.md`; congelar el contenido de la documentación | Equipo |
 | 6–7/12 | Primer ensayo cronometrado de la demo; ajustar el guion | Equipo |
 | 8/12 | Segundo ensayo con preguntas; grabar el video de respaldo | Equipo |
-| 9–10/12 | Repasar el banco de preguntas de defensa; cada una explica el artefacto de otra | Equipo |
-| 11/12 | Revisión final de enlaces, conteos y evidencias | Abigail |
-| 12/12 | Verificación desde un clon limpio y corrida de las 23 pruebas | Alejo |
+| 9–10/12 | Repasar el banco de preguntas de defensa; cada uno explica el artefacto de otro | Equipo |
+| 11/12 | Revisión final de enlaces, conteos y evidencias | Equipo |
+| 12/12 | Verificación desde un clon limpio y corrida de las 23 pruebas | Equipo |
 | 13/12 | Repaso general y plan B con el mock | Equipo |
-| 14/12 | Congelar el repositorio y etiquetar `v1.0` | Abigail |
+| 14/12 | Congelar el repositorio y etiquetar `v1.0` | Equipo |
 | 15/12 | Entrega | Equipo |
 
-## Pendientes por persona
+## Pendientes del equipo
 
-- **Abigail:** capturas de terminal y de n8n, revisión de enlaces, tag `v1.0` y
-  control de la entrega.
-- **Estela:** probar el alta en su PC, confirmar que el modelo previsto esté
-  disponible con su clave y revisar el prompt una última vez.
-- **Alejo:** video de respaldo, verificación final desde el clon y acompañar las
-  pruebas de las dos.
+- Capturas de terminal y de n8n para las evidencias.
+- Probar el alta en la PC de cada integrante.
+- Confirmar que el modelo previsto esté disponible con la clave de cada uno.
+- Video de respaldo y verificación final desde el clon.
+- Tag `v1.0` y control de la entrega.
 
 ## Sobre el uso de IA
 
 La IA estuvo en casi todas las sesiones: para revisar el starter, proponer el
 diseño, escribir el esqueleto del procesador, armar el workflow, redactar el
 prompt, generar el bot y ordenar la documentación. Lo que no hizo fue decidir por
-nosotras. Cada propuesta se ejecutó, se comparó con la base documental y, cuando
+nosotros. Cada propuesta se ejecutó, se comparó con la base documental y, cuando
 falló, se descartó y quedó registrada. Los ejemplos más claros fueron el
 `thinkingBudget` que el modelo rechazaba, el cuerpo del Webhook que llegaba como
 texto y el prompt v4 que arreglaba la `021` pero rompía la `005`.

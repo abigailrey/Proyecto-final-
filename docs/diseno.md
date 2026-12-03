@@ -99,13 +99,11 @@ ofrece certificación internacional») sí puede fundamentar una respuesta.
 
 ## Organización del trabajo
 
-| Actividad | Responsable | Revisión |
-|---|---|---|
-| Coordinación, bitácora y entrega | Abigail Rey | Estela Barreto |
-| `processor.py` y pruebas técnicas | Alejo Fernández | Abigail Rey |
-| Workflow n8n y prompt | Estela Barreto | Alejo Fernández |
-| Pruebas de contenido y comparación antes/después | Abigail Rey y Estela Barreto | Alejo Fernández |
+No hay un responsable fijo por actividad: los tres participamos en el diseño, el
+código, el workflow, el prompt, las pruebas y la documentación, y las
+responsabilidades fueron rotando según lo que hacía falta en cada sesión.
 
-La distribución acordada y las contribuciones por sesión están en
-`docs/bitacora.md`. Todos los integrantes deben poder explicar cualquier
-artefacto, no solo el propio.
+Para la defensa, los tres tenemos que poder explicar cualquier artefacto y el
+recorrido completo: decisiones, persistencia, validación del contrato, armado del
+prompt y criterios de derivación. Las contribuciones por sesión están en
+`docs/bitacora.md`.

@@ -19,15 +19,15 @@ resuelto.
   despliegue público.
 - Solo datos sintéticos. Nunca subir claves, `config.json` real ni el volumen de n8n.
 
-## Reparto
+## Organización
 
-| Integrante | Rol | Tiene que poder explicar |
-|---|---|---|
-| Abigail Rey | Coordinación, repositorio y documentación | Diseño, decisiones y resultados de las pruebas |
-| Alejo Fernández | Python y entorno | Persistencia, validación del contrato y manejo de errores |
-| Estela Barreto | n8n, prompt y Gemini | Cómo se arma el prompt y por qué se deriva una consulta |
+El equipo lo forman Abigail Rey, Alejo Fernández y Estela Barreto. No trabajamos
+por compartimentos: todos pasamos por el diseño, el código, el workflow, el
+prompt, las pruebas y la documentación, y las responsabilidades fueron rotando.
 
-Todos revisan el trabajo de otra antes de integrarlo.
+Para la defensa, los tres tenemos que poder explicar el recorrido completo:
+diseño y decisiones, persistencia y validación del contrato, cómo se arma el
+prompt, por qué se deriva una consulta y qué pasa ante un fallo técnico.
 
 ## Calendario
 
@@ -102,14 +102,14 @@ mostrar la clave).
 - [x] Completar la bitácora con contribuciones y uso de IA.
 - [x] Preparar la demo: una resuelta, una derivada, un fallo recuperado.
 - [x] Agregar el bot por terminal y los quince casos propios.
-- [ ] Ensayar la exposición con las tres integrantes.
+- [ ] Ensayar la exposición con los tres integrantes.
 - [x] Subir todo al repositorio y probar desde una copia limpia.
 
 **Evidencia:** repositorio, `presentacion/README.md`, ensayo.
 
 ### Colchón — 8 al 14/12
 
-- Repetir el ensayo completo con las tres.
+- Repetir el ensayo completo con los tres.
 - Corregir respuestas flojas del modelo y volver a medir.
 - Revisar que cada integrante pueda explicar cualquier artefacto.
 - Verificar la entrega desde un clon limpio del repositorio.
@@ -162,5 +162,5 @@ mostrar la clave).
 Estado al 2/12: los artefactos están completos y la integración funciona. El alta
 desde un clon limpio quedó automatizada en `preparar.py` y verificada en un
 proyecto Docker aparte (`docs/evidencias/alta_automatica.txt`). Queda el ensayo
-con las tres integrantes y la publicación en el repositorio, que se verifica
+con los tres integrantes y la publicación en el repositorio, que se verifica
 desde una copia limpia.

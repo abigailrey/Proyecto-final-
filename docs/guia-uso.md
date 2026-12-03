@@ -1,7 +1,7 @@
 # Guía de uso para el equipo
 
 Esta guía explica cómo levantar el sistema y usarlo desde la terminal, sin tocar
-código. Está pensada para que Abigail y Estela puedan probarlo y explicarlo.
+código. Está pensada para que cualquier integrante pueda probarlo y explicarlo.
 
 ## 1. Qué necesitan
 
@@ -164,7 +164,7 @@ Debe mostrar los seis campos y «El contrato se cumple».
 
 ## 6. Qué explicar en la defensa
 
-Cada una puede usar esta secuencia:
+Cada integrante puede usar esta secuencia:
 
 1. **Entrada:** el bot o el procesador leen una consulta y envían
    `{"id", "question"}` al Webhook.
