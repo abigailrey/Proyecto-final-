@@ -25,6 +25,8 @@ import time
 import urllib.error
 import urllib.request
 
+from http_client import WebhookError, call_n8n
+
 RAIZ = pathlib.Path(__file__).resolve().parent
 NOMBRE_WORKFLOW = "Consultas Centro Horizonte"
 ID_CREDENCIAL = "CentroGeminiCH01"
@@ -283,41 +285,27 @@ def activar_workflow(identificador: str) -> None:
 
 def probar_consulta() -> None:
     paso("Probando una consulta real contra Gemini")
-    cuerpo = json.dumps(
-        {"id": "verificacion", "question": "¿Cuánto dura Programación Inicial?"}
-    ).encode("utf-8")
-
-    datos = None
     for intento in range(6):
-        pedido = urllib.request.Request(
-            WEBHOOK,
-            data=cuerpo,
-            headers={"Content-Type": "application/json"},
-            method="POST",
-        )
         try:
-            with urllib.request.urlopen(pedido, timeout=90) as r:
-                datos = json.load(r)
+            datos = call_n8n(
+                WEBHOOK,
+                {"id": "verificacion", "question": "¿Cuánto dura Programación Inicial?"},
+                timeout=90,
+            )
             break
-        except urllib.error.HTTPError as e:
+        except WebhookError as e:
             # n8n tarda unos segundos en registrar el Webhook tras reiniciar.
-            if e.code == 404 and intento < 5:
+            if "404" in str(e) and intento < 5:
                 time.sleep(3)
                 continue
             raise ErrorPreparacion(
-                f"El Webhook respondió HTTP {e.code}. "
-                "Si dice 404, el workflow no quedó activo; volvé a ejecutar el "
-                "script. Si dice 500, revisá la clave de Gemini (puede estar "
-                "vencida) o esperá un minuto si se agotó la cuota."
+                f"{e}. Si dice 404, el workflow no quedó activo; volvé a "
+                "ejecutar el script. Si dice 500, revisá la clave de Gemini "
+                "(puede estar vencida) o esperá un minuto si se agotó la cuota."
             )
-        except (urllib.error.URLError, TimeoutError, OSError) as e:
-            if intento < 5:
-                time.sleep(3)
-                continue
-            raise ErrorPreparacion(f"No se pudo consultar el Webhook: {e}")
-
-    if datos is None:
+    else:
         raise ErrorPreparacion("El Webhook no respondió después de varios intentos.")
+
     if datos.get("status") == "resolved":
         ok(f"respuesta: {datos.get('answer', '').splitlines()[0][:90]}")
     else:
