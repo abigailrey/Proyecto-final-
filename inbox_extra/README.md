@@ -29,4 +29,4 @@ copy inbox_extra\consulta_*.txt inbox\
 python processor.py
 ```
 
-Los resultados reales y su comparación están en `docs/pruebas.md`, sección F.
+Los resultados reales y su comparación están en `docs/pruebas.md`, sección E.
