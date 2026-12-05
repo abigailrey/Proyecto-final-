@@ -58,10 +58,9 @@ El desarrollo se apoyó en dos herramientas:
   repositorio, ejecutar comandos y correr las pruebas desde la misma sesión.
 
 Con esas herramientas se escribieron el código (`processor.py`, `bot.py`,
-`preparar.py`, `http_client.py` y las pruebas), el workflow, el prompt y la
-documentación, incluida esta bitácora. **Gemini** es distinto: es el modelo que
-usa el producto en tiempo de ejecución, no la herramienta con la que se
-desarrolló.
+`preparar.py` y las pruebas), el workflow, el prompt y la documentación, incluida
+esta bitácora. **Gemini** es distinto: es el modelo que usa el producto en tiempo
+de ejecución, no la herramienta con la que se desarrolló.
 
 ### Por qué elegimos IA
 
