@@ -1,5 +1,9 @@
 # Revisión del equipo antes de la entrega
 
+Este documento es un control interno del equipo. La consigna no exige firmas,
+pero nos sirve para demostrar revisión y comprensión compartida antes de la
+defensa.
+
 Este documento se completa **después** de que el equipo revise los artefactos. No
 reemplaza la bitácora: las observaciones y correcciones se anotan también en
 `docs/bitacora.md`, con fecha.

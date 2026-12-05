@@ -124,7 +124,7 @@ python processor.py --config config_prueba.json
   decidió, ejecutó y verificó cada cambio. La bitácora fue reescrita con IA para
   que tuviera un formato profesional, legible y claro.
 - Los detalles de seguridad, ética y gobernanza están en
-  [`docs/bitacora.md`](docs/bitacora.md), sección 2.
+  [`docs/bitacora.md`](docs/bitacora.md), sección 3.
 
 ## Limitaciones
 
