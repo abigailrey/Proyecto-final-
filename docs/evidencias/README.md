@@ -20,6 +20,7 @@ Son archivos de solo lectura para la defensa; el estado activo es
 | `bot_prompt_v5.txt` | 2026-12-02, bot contra n8n real | Una consulta resuelta con fuentes y una derivada con el aviso al área humana |
 | `bot_interactivo.txt` | 2026-12-02, modo conversación | Pregunta escrita por entrada estándar, respuesta con fuentes y salida con `salir` |
 | `alta_automatica.txt` | 2026-12-02, clon limpio con proyecto Docker aparte | Primera ejecución, alta con clave, reejecución sin clave, bot y pruebas: `preparar.py` deja todo funcionando |
+| `prueba_pc_abigail_2026-12-06.txt` | 2026-12-06, PC de Abigail | Transcripción de la captura: alta, bot (resuelta, derivada y comandos fuera de alcance), 23 pruebas y procesador con la `007` en `error` HTTP 500 |
 
 Cómo se generaron:
 

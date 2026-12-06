@@ -1,0 +1,94 @@
+Prueba en la PC de Abigail — 2026-12-06
+
+Transcripción de la captura compartida en Discord el 6/12. Se conservan los
+comandos y resultados visibles. La captura del procesador se corta en la
+consulta 008, así que no se agregaron salidas que no aparezcan en ella.
+
+Salida de preparar.py (fragmento visible)
+
+== Importando el workflow
+   OK: se actualiza el workflow existente (FsfsGFmSt17iBTxy)
+   OK: workflow importado (FsfsGFmSt17iBTxy)
+
+== Activando el workflow
+   OK: workflow activo y Webhook disponible
+
+== Probando una consulta real contra Gemini
+   OK: respuesta: El curso de Programación Inicial dura ocho semanas.
+
+Todo listo.
+  n8n:     http://127.0.0.1:5678
+  Webhook: http://127.0.0.1:5678/webhook/consultas
+  Credencial de Gemini configurada y workflow activo.
+
+Probalo con:
+  python bot.py
+  python bot.py --once "¿Qué cursos ofrece el Centro Horizonte?"
+  python -m unittest discover -s tests -p "test_*.py"
+
+Bot por terminal
+
+$ python3 bot.py
+Bot del Centro Horizonte
+Respondo con la documentación institucional. Escribí 'salir' para terminar.
+
+Vos: ¿Qué cursos ofrece el Centro Horizonte y cuánto duran?
+Bot:
+El Centro Horizonte ofrece el curso Programación Inicial que dura ocho semanas, Herramientas Digitales que dura seis semanas, y Seguridad Digital Cotidiana que dura cuatro semanas.
+
+Fuentes: cursos
+
+Vos: ¿Hay becas o descuentos?
+Bot:
+No tengo información suficiente en la documentación para responder.
+Derivo tu consulta al área humana.
+Motivo: La documentación no incluye información sobre becas o descuentos para los cursos.
+Fuentes consultadas: cursos, inscripciones
+
+Vos: python3 -m unittest discover -s tests -p "test_*.py"
+Bot:
+No tengo información suficiente en la documentación para responder.
+Derivo tu consulta al área humana.
+Motivo: La consulta contiene comandos técnicos que no están relacionados con la información institucional ni con los cursos ofrecidos por el Centro Horizonte.
+Fuentes consultadas: institucion
+
+Vos: python3 processor.py
+Bot:
+No tengo información suficiente en la documentación para responder.
+Derivo tu consulta al área humana.
+Motivo: La consulta contiene código y comandos técnicos que están fuera del alcance de la institución.
+Fuentes consultadas: institucion
+
+Vos: salir
+Hasta luego.
+
+Pruebas automáticas
+
+$ python3 -m unittest discover -s tests -p "test_*.py"
+.......................
+----------------------------------------------------------------------
+Ran 23 tests in 0.011s
+
+OK
+
+Procesador por lotes
+
+$ python3 processor.py
+[consulta_001] resolved · cursos · fuentes: cursos, inscripciones
+    No, el curso de Programación Inicial no requiere conocimientos previos de programación.
+[consulta_002] resolved · calendario · fuentes: calendario
+    El primer grupo de Programación Inicial se reúne los martes y jueves de 19:00 a 21:00, hora de Uruguay.
+[consulta_003] resolved · inscripciones · fuentes: inscripciones
+    Para inscribirse se requiere tener al menos 16 años, informar una dirección de correo y completar los datos solicitados en el formulario electrónico.
+[consulta_004] resolved · cursos · fuentes: cursos
+    El curso de Programación Inicial es gratuito.
+[consulta_005] resolved · certificaciones · fuentes: certificaciones
+    Los estudiantes reciben una constancia digital de participación en formato PDF si completan al menos el 80% de las actividades obligatorias y entregan el proyecto final. Este documento es enviado dentro de las dos semanas siguientes a la finalización del curso.
+[consulta_006] resolved · institucion · fuentes: institucion
+    La atención administrativa del Centro Horizonte se realiza exclusivamente por correo electrónico a consultas@centrohorizonte.example.
+[consulta_007] error (intento 1)
+    El Webhook devolvió HTTP 500
+[consulta_008] resolved · cursos · fuentes: cursos, certificaciones
+    Sí, el curso de Programación Inicial es gratuito. Los estudiantes que completan al menos el 80% de las actividades obligatorias y entregan el proyecto final reciben una constancia digital de participación en formato PDF.
+
+La captura se corta en la consulta 008; no se transcriben las consultas 009–012.

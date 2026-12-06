@@ -433,21 +433,55 @@ para dejar explícito el uso de DeepSeek y OpenCode, los motivos y los controles
 seguridad, ética y gobernanza. También simplificamos el README para que la
 portada del repositorio no estuviera sobrecargada y el detalle quedara en `docs/`.
 
-**Lo que queda.** La revisión y firma del equipo, las capturas, los ensayos, el
-video de respaldo y el tag `v1.0`. En la sección 6 está qué pide la consigna y
-qué es una recomendación nuestra.
+**Lo que queda.** La revisión y firma del equipo, las capturas de n8n, los
+ensayos, el video de respaldo y el tag `v1.0`. En la sección 6 está qué pide la
+consigna y qué es una recomendación nuestra.
 
-## 5. Estado al 5/12
+### 6/12 — Prueba en la PC de Abigail
+
+Abigail repitió el alta en su PC, con un clon del repositorio
+(`abigailrey@0192 Proyecto-final-`). Compartió la captura en Discord y después
+la transcribimos en
+`docs/evidencias/prueba_pc_abigail_2026-12-06.txt`.
+
+**Alta.** `preparar.py` actualizó el workflow existente, lo activó y la consulta
+real respondió: “El curso de Programación Inicial dura ocho semanas.”
+
+**Bot.** Una consulta resuelta devolvió los tres cursos con duración y
+`Fuentes: cursos`. Una consulta sobre becas se derivó con motivo y fuentes.
+También probó qué pasaba si escribía comandos técnicos en el bot
+(`python3 -m unittest...` y `python3 processor.py`): los derivó como fuera de
+alcance, con fuente `institucion`, sin inventar una respuesta.
+
+**Pruebas y procesador.** Las 23 pruebas pasaron en 0.011 s. La corrida de
+`processor.py` sobre el inbox muestra 001–006 y 008 `resolved`, y la `007` quedó
+en `error` con “El Webhook devolvió HTTP 500” (intento 1). El procesador siguió
+con las demás y no la marcó `needs_review`: es el comportamiento esperado ante un
+fallo técnico, y queda reintentable.
+
+**Qué confirmó.** Que el alta funciona en otra PC, que el bot distingue una
+consulta resuelta, una derivada y una consulta fuera de alcance, y que el camino
+de error no se confunde con una derivación. La captura se corta en la 008, así
+que no se transcribieron las consultas 009–012.
+
+**Coordinación.** Abigail compartió las instrucciones de prueba y las capturas en
+Discord; Alejo dijo que sumaría esos resultados a la bitácora. Eso es lo que
+hacemos en esta entrada. Para armar la guía corta de pruebas en las PCs, Abigail
+se apoyó en instrucciones generadas con ChatGPT; las ejecutó y las verificó en su
+equipo.
+
+## 5. Estado al 6/12
 
 | Artefacto | Estado |
 |---|---|
 | `processor.py`, `bot.py`, `preparar.py` | Completos; 23 pruebas automáticas OK |
 | Workflow de n8n | 7 nodos, prompt v5 embebido, activo en `/webhook/consultas` |
-| Integración real | 27 consultas: 16 `resolved`, 11 `needs_review`, 0 errores |
+| Integración real (2/12) | 27 consultas: 16 `resolved`, 11 `needs_review`, 0 errores |
+| Prueba en otra PC | Abigail: alta, bot, 23 pruebas y procesador OK; la `007` quedó en `error` HTTP 500 reintentable |
 | Repositorio | Público, `main` al día, sin claves ni estados |
 | Documentación | README, diseño, pruebas, guía de uso, presentación y evidencias |
-| Bitácora | 5 jornadas, decisiones, errores, verificaciones y uso de IA |
-| Revisión del equipo | Pendiente de firmas y capturas |
+| Bitácora | 6 jornadas, decisiones, errores, verificaciones y uso de IA |
+| Revisión del equipo | Pendiente de firmas; capturas de Abigail transcritas |
 | Demo y video | Pendientes de ensayo y grabación |
 | Cierre | Tag `v1.0` el 14/12 y entrega el 15/12 |
 
@@ -465,9 +499,9 @@ No piden capturas, video, tag ni firmas: eso es parte de nuestro control interno
 | Entorno reproducible | Sí (6 pts) | Que otra persona pueda ejecutarlo | Hecho (clon limpio) |
 | Demostración y defensa | Sí (20 pts) | Mostrar el recorrido y responder | Pendiente de ensayo |
 | Comprensión compartida | Sí (10 pts) | Que todos expliquen cualquier artefacto | Pendiente de ensayo |
-| Capturas de terminal y n8n | No explícito | Evidencia visual complementaria | Recomendado |
-| Probar el alta en cada PC | No explícito | Refuerza la reproducibilidad | Recomendado |
-| Modelo disponible con cada clave | Guía de inicio | Verificación del entorno | Recomendado |
+| Capturas de terminal y n8n | No explícito | Evidencia visual complementaria | Parcial: capturas de Abigail transcritas; faltan n8n y Estela |
+| Probar el alta en cada PC | No explícito | Refuerza la reproducibilidad | Hecho en la PC de Abigail; falta Estela |
+| Modelo disponible con cada clave | Guía de inicio | Verificación del entorno | Verificado en la PC de Abigail; falta Estela |
 | Video de respaldo | No | Plan B si falla la demo | Recomendado |
 | Tag `v1.0` | No | Control interno de la entrega | Recomendado |
 | Firma de `revision-equipo.md` | No | Registro de revisión del equipo | Recomendado |

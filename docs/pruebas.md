@@ -49,6 +49,8 @@ Evidencias guardadas en `docs/evidencias/`:
   antes y después de las primeras mejoras.
 - `bot_prompt_v5.txt` y `bot_interactivo.txt`: pruebas reales del bot, en modo
   `--once` y en modo conversación.
+- `prueba_pc_abigail_2026-12-06.txt`: transcripción de la prueba en la PC de
+  Abigail (alta, bot, pruebas y procesador). Ver sección H.
 
 ## A. Comprobaciones técnicas del procesador (mock)
 
@@ -258,6 +260,26 @@ Durante la prueba aparecieron dos fallas del propio script, ya corregidas:
 
 La clave de Gemini nunca se escribe en el repositorio: se pasa al contenedor, se
 importa cifrada y el archivo temporal se elimina.
+
+## H. Prueba en la PC de Abigail (6/12)
+
+Abigail clonó el repositorio en su PC y repitió el alta y el uso. La transcripción
+de la captura compartida en Discord está en
+`docs/evidencias/prueba_pc_abigail_2026-12-06.txt`.
+
+| Prueba | Resultado observado |
+|---|---|
+| `preparar.py` | Actualizó el workflow existente, lo activó y la consulta real respondió |
+| Bot: consulta resuelta | Tres cursos con duración y `Fuentes: cursos` |
+| Bot: consulta derivada | «Derivo tu consulta al área humana», motivo y fuentes |
+| Bot: comandos técnicos | Los derivó como fuera de alcance, con fuente `institucion` |
+| `unittest` | 23 pruebas OK en 0.011 s |
+| `processor.py` | La captura muestra 001–008: 001–006 y 008 `resolved`; 007 `error` HTTP 500 (intento 1) |
+
+La `007` quedó en `error` por un HTTP 500. El procesador siguió con las demás y no
+la marcó `needs_review`: es el comportamiento esperado ante un fallo técnico y
+queda reintentable en la próxima corrida. La captura se corta en la 008, así que
+no se transcribieron las consultas 009–012.
 
 ## Limitaciones
 
