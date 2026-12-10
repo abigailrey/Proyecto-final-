@@ -478,6 +478,9 @@ en las otras dos. En `docs/evidencias/` queda transcrita solo la captura de
 Abigail; si se quiere respaldo visual de las otras dos, falta adjuntarlo. Eso es
 un control interno, no un requisito de la consigna.
 
+**Verificación.** Volvimos a correr las 23 pruebas automáticas: OK. El
+repositorio sigue sin claves ni estados versionados.
+
 **Qué falta para la entrega.** Ensayar la demo con los tres integrantes y que
 cada uno pueda explicar cualquier artefacto. Después, los controles internos:
 revisión y firmas, capturas de n8n, video de respaldo y tag `v1.0` del 14/12.
