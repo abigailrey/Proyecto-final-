@@ -470,20 +470,33 @@ hacemos en esta entrada. Para armar la guía corta de pruebas en las PCs, Abigai
 se apoyó en instrucciones generadas con ChatGPT; las ejecutó y las verificó en su
 equipo.
 
-## 5. Estado al 6/12
+### 10/12 — Confirmación en las tres PC y cierre
+
+El equipo confirmó que el alta y el uso funcionan en las tres PC. Abigail había
+dejado su captura el 6/12 y el mismo procedimiento de `docs/guia-uso.md` funcionó
+en las otras dos. En `docs/evidencias/` queda transcrita solo la captura de
+Abigail; si se quiere respaldo visual de las otras dos, falta adjuntarlo. Eso es
+un control interno, no un requisito de la consigna.
+
+**Qué falta para la entrega.** Ensayar la demo con los tres integrantes y que
+cada uno pueda explicar cualquier artefacto. Después, los controles internos:
+revisión y firmas, capturas de n8n, video de respaldo y tag `v1.0` del 14/12.
+La entrega es el 15/12.
+
+## 5. Estado al 10/12
 
 | Artefacto | Estado |
 |---|---|
 | `processor.py`, `bot.py`, `preparar.py` | Completos; 23 pruebas automáticas OK |
 | Workflow de n8n | 7 nodos, prompt v5 embebido, activo en `/webhook/consultas` |
 | Integración real (2/12) | 27 consultas: 16 `resolved`, 11 `needs_review`, 0 errores |
-| Prueba en otra PC | Abigail: alta, bot, 23 pruebas y procesador OK; la `007` quedó en `error` HTTP 500 reintentable |
+| Prueba en las PC | Confirmada en las tres; captura transcrita solo de Abigail |
 | Repositorio | Público, `main` al día, sin claves ni estados |
 | Documentación | README, diseño, pruebas, guía de uso, presentación y evidencias |
-| Bitácora | 6 jornadas, decisiones, errores, verificaciones y uso de IA |
-| Revisión del equipo | Pendiente de firmas; capturas de Abigail transcritas |
+| Bitácora | 7 jornadas, decisiones, errores, verificaciones y uso de IA |
+| Revisión del equipo | Pendiente de firmas |
 | Demo y video | Pendientes de ensayo y grabación |
-| Cierre | Tag `v1.0` el 14/12 y entrega el 15/12 |
+| Cierre | Congelar el 14/12, tag `v1.0` y entregar el 15/12 |
 
 ## 6. Qué pide la consigna y qué es recomendación nuestra
 
@@ -496,7 +509,7 @@ No piden capturas, video, tag ni firmas: eso es parte de nuestro control interno
 | Repositorio público con README | Sí (entrega) | Mostrar y reproducir la solución | Hecho |
 | Bitácora del proceso | Sí (45 pts) | Proceso, decisiones, evolución y IA | Hecho, a revisión |
 | Pruebas y evidencias | Sí (15 pts) | Casos, resultados y comparación | Hecho (texto y JSON) |
-| Entorno reproducible | Sí (6 pts) | Que otra persona pueda ejecutarlo | Hecho (clon limpio) |
+| Entorno reproducible | Sí (6 pts) | Que otra persona pueda ejecutarlo | Hecho (clon limpio y tres PC) |
 | Demostración y defensa | Sí (20 pts) | Mostrar el recorrido y responder | Pendiente de ensayo |
 | Comprensión compartida | Sí (10 pts) | Que todos expliquen cualquier artefacto | Pendiente de ensayo |
 | Capturas de terminal y n8n | No explícito | Evidencia visual complementaria | Parcial: capturas de Abigail transcritas; faltan n8n y Estela |

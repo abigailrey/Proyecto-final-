@@ -110,7 +110,7 @@ mostrar la clave).
 ### Colchón — 8 al 14/12
 
 - Repetir el ensayo completo con los tres.
-- Probar el alta en la PC de Estela (Abigail ya lo hizo el 6/12).
+- Alta probada en las tres PC (Abigail el 6/12; las otras dos confirmadas el 10/12).
 - Corregir respuestas flojas del modelo y volver a medir.
 - Revisar que cada integrante pueda explicar cualquier artefacto.
 - Verificar la entrega desde un clon limpio del repositorio.

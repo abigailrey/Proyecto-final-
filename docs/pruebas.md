@@ -281,6 +281,10 @@ la marcó `needs_review`: es el comportamiento esperado ante un fallo técnico y
 queda reintentable en la próxima corrida. La captura se corta en la 008, así que
 no se transcribieron las consultas 009–012.
 
+El 10/12 el equipo confirmó que el mismo procedimiento funcionó en las tres PC.
+En `docs/evidencias/` está transcrita solo la captura de Abigail; las otras dos
+corridas no tienen captura adjunta.
+
 ## Limitaciones
 
 - La capa gratuita permite **15 solicitudes por minuto** por modelo. Una corrida
