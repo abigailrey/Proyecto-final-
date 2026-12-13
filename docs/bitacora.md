@@ -504,6 +504,22 @@ estados versionados.
 **Lo que queda.** El ensayo con los tres, la última pasada desde un clon limpio
 y los controles internos: firmas, capturas, video y tag `v1.0` del 14/12.
 
+### 13/12 — Reunión final: todo listo
+
+Nos volvimos a reunir los tres y cerramos el trabajo del integrador.
+
+- **Dejamos todo listo**: repositorio, documentación, pruebas, evidencias y
+  presentación.
+- **Probamos en cada PC** que el alta y el uso funcionaran, con el mismo
+  procedimiento de la guía.
+- **Armamos la presentación** y recorrimos juntos cada paso, para que cualquiera
+  pueda explicarlo en la defensa.
+- **Decisión del equipo**: no se hacen más pruebas ni cambios. Lo que queda es
+  congelar el repositorio el 14/12 (tag `v1.0`) y entregar el 15/12.
+
+Las diapositivas quedaron también en PDF: `presentacion/diapositivas.pdf`,
+6 páginas en A4 horizontal.
+
 ## 5. Estado al 13/12
 
 | Artefacto | Estado |
@@ -514,10 +530,10 @@ y los controles internos: firmas, capturas, video y tag `v1.0` del 14/12.
 | Prueba en las PC | Confirmada en las tres; captura transcrita solo de Abigail |
 | Repositorio | Público, `main` al día, sin claves ni estados |
 | Documentación | README, diseño, pruebas, guía de uso, presentación y evidencias |
-| Diapositivas | `presentacion/diapositivas.html`, 6 pantallas, listas para proyectar |
+| Diapositivas | `presentacion/diapositivas.html` y `diapositivas.pdf`, 6 pantallas |
 | Bitácora | 8 jornadas, decisiones, errores, verificaciones y uso de IA |
-| Revisión del equipo | Pendiente de firmas |
-| Demo y video | Pendientes de ensayo y grabación |
+| Revisión del equipo | Reunión final 13/12: todo dado por bueno; la firma es un control interno |
+| Demo y presentación | Recorrido de cada paso en la reunión final; sin más pruebas ni cambios |
 | Cierre | Congelar el 14/12, tag `v1.0` y entregar el 15/12 |
 
 ## 6. Qué pide la consigna y qué es recomendación nuestra
@@ -532,13 +548,13 @@ No piden capturas, video, tag ni firmas: eso es parte de nuestro control interno
 | Bitácora del proceso | Sí (45 pts) | Proceso, decisiones, evolución y IA | Hecho, a revisión |
 | Pruebas y evidencias | Sí (15 pts) | Casos, resultados y comparación | Hecho (texto y JSON) |
 | Entorno reproducible | Sí (6 pts) | Que otra persona pueda ejecutarlo | Hecho (clon limpio y tres PC) |
-| Demostración y defensa | Sí (20 pts) | Mostrar el recorrido y responder | Pendiente de ensayo |
-| Comprensión compartida | Sí (10 pts) | Que todos expliquen cualquier artefacto | Pendiente de ensayo |
+| Demostración y defensa | Sí (20 pts) | Mostrar el recorrido y responder | Hecho: recorrido de cada paso en la reunión del 13/12 |
+| Comprensión compartida | Sí (10 pts) | Que todos expliquen cualquier artefacto | Hecho: recorrido conjunto de la presentación |
 | Capturas de terminal y n8n | No explícito | Evidencia visual complementaria | Parcial: capturas de Abigail transcritas; faltan n8n y las otras dos |
 | Probar el alta en cada PC | No explícito | Refuerza la reproducibilidad | Hecho en las tres PC |
 | Modelo disponible con cada clave | Guía de inicio | Verificación del entorno | Verificado en las tres PC |
-| Diapositivas | No explícito | Apoyo visual de la exposición | Hecho: 6 pantallas en `presentacion/` |
-| Video de respaldo | No | Plan B si falla la demo | Recomendado |
+| Diapositivas | No explícito | Apoyo visual de la exposición | Hecho: 6 pantallas en HTML y PDF |
+| Video de respaldo | No | Plan B si falla la demo | Cerrado el 13/12: no se harán más pruebas ni cambios |
 | Tag `v1.0` | No | Control interno de la entrega | Recomendado |
 | Firma de `revision-equipo.md` | No | Registro de revisión del equipo | Recomendado |
 

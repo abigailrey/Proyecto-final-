@@ -10,6 +10,16 @@ Flechas o clic para pasar, `F` para pantalla completa y `Ctrl+P` para guardar
 como PDF. Los textos de cada pantalla son un apoyo: la demo en vivo sigue siendo
 el centro de la exposición.
 
+Para proyectar o entregar directamente está [`diapositivas.pdf`](diapositivas.pdf)
+(6 páginas, A4 horizontal, generado desde el HTML). Si se cambia algo en el HTML,
+se vuelve a generar con Edge en modo sin cabeza:
+
+```text
+msedge --headless --disable-gpu --no-pdf-header-footer ^
+  --print-to-pdf="presentacion\diapositivas.pdf" ^
+  "file:///D:/Proyecto%20utec/centro-horizonte/presentacion/diapositivas.html"
+```
+
 ## Antes de empezar (checklist de 2 minutos)
 
 Si es una PC nueva, primero:

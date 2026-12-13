@@ -112,6 +112,7 @@ python processor.py --config config_prueba.json
 | [`docs/revision-equipo.md`](docs/revision-equipo.md) | Revisión y firma antes de la entrega |
 | [`presentacion/README.md`](presentacion/README.md) | Guion de la demostración |
 | [`presentacion/diapositivas.html`](presentacion/diapositivas.html) | Diapositivas para proyectar (6 pantallas) |
+| [`presentacion/diapositivas.pdf`](presentacion/diapositivas.pdf) | Las mismas diapositivas en PDF (6 páginas) |
 
 ## Seguridad y uso de IA
 

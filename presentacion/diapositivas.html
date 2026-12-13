@@ -141,11 +141,30 @@
   .warn{color:var(--accent2);font-weight:700}
 
   @media print{
-    body{overflow:visible}
+    html,body{overflow:visible;background:var(--bg)}
+    body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
     .deck{height:auto}
-    .slide{position:relative;display:flex!important;page-break-after:always;height:100vh}
+    .slide{
+      position:relative;
+      display:flex!important;
+      height:100vh;
+      min-height:0;
+      padding:34px 44px;
+      page-break-after:always;
+      break-after:page;
+      page-break-inside:avoid;
+      animation:none!important;
+      opacity:1!important;
+      transform:none!important;
+      -webkit-print-color-adjust:exact;
+      print-color-adjust:exact;
+    }
+    .g2{grid-template-columns:1fr 1fr}
+    .g3{grid-template-columns:1fr 1fr 1fr}
+    .slide:last-of-type{page-break-after:auto;break-after:auto}
     .foot{display:none}
   }
+  @page{size:A4 landscape;margin:0}
 </style>
 </head>
 <body>

@@ -102,7 +102,7 @@ mostrar la clave).
 - [x] Completar la bitácora con contribuciones y uso de IA.
 - [x] Preparar la demo: una resuelta, una derivada, un fallo recuperado.
 - [x] Agregar el bot por terminal y los quince casos propios.
-- [ ] Ensayar la exposición con los tres integrantes.
+- [x] Ensayar la exposición con los tres integrantes.
 - [x] Subir todo al repositorio y probar desde una copia limpia.
 
 **Evidencia:** repositorio, `presentacion/README.md`, ensayo.
@@ -115,6 +115,10 @@ mostrar la clave).
 - Revisar que cada integrante pueda explicar cualquier artefacto.
 - Verificar la entrega desde un clon limpio del repositorio.
 - Congelar el repositorio el 14/12 y no subir cambios el día de la entrega.
+
+**Cierre 13/12.** En la reunión final dejamos todo listo, probamos en cada PC,
+armamos la presentación y recorrimos cada paso. No se harán más pruebas ni
+cambios: solo queda congelar el repositorio el 14/12 y entregar el 15/12.
 
 ## Relación con las tareas de la plataforma
 
