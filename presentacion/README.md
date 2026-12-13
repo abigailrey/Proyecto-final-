@@ -3,6 +3,13 @@
 Demostración del sistema de consultas del Centro Horizonte para la defensa del
 integrador. Duración objetivo: **10–12 minutos**, con 5 minutos de demo real.
 
+Las **diapositivas** están en [`diapositivas.html`](diapositivas.html): seis
+pantallas que siguen este guion (título, problema, arquitectura, demo, pruebas y
+cierre). Se abre con doble clic en el navegador, sin internet ni dependencias.
+Flechas o clic para pasar, `F` para pantalla completa y `Ctrl+P` para guardar
+como PDF. Los textos de cada pantalla son un apoyo: la demo en vivo sigue siendo
+el centro de la exposición.
+
 ## Antes de empezar (checklist de 2 minutos)
 
 Si es una PC nueva, primero:

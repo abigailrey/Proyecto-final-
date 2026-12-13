@@ -486,7 +486,25 @@ cada uno pueda explicar cualquier artefacto. Después, los controles internos:
 revisión y firmas, capturas de n8n, video de respaldo y tag `v1.0` del 14/12.
 La entrega es el 15/12.
 
-## 5. Estado al 10/12
+### 13/12 — Diapositivas y verificación contra la consigna
+
+Armamos `presentacion/diapositivas.html`: seis pantallas que siguen el guion
+(título, problema y alcance, arquitectura, demo, pruebas y mejora, cierre). Se
+abre en el navegador con doble clic, sin internet ni dependencias, con
+navegación por teclado y salida a PDF desde el diálogo de impresión.
+
+También volvimos a contrastar todo el proyecto con la consigna y con la rúbrica
+v0.3.0 del starter: los hitos, el contrato, las pruebas, la comparación de la
+mejora y la documentación están. Lo único con puntos en juego sigue siendo el
+ensayo de la demo y la comprensión compartida.
+
+**Verificación.** 23 pruebas OK, repositorio público en `main` y sin claves ni
+estados versionados.
+
+**Lo que queda.** El ensayo con los tres, la última pasada desde un clon limpio
+y los controles internos: firmas, capturas, video y tag `v1.0` del 14/12.
+
+## 5. Estado al 13/12
 
 | Artefacto | Estado |
 |---|---|
@@ -496,7 +514,8 @@ La entrega es el 15/12.
 | Prueba en las PC | Confirmada en las tres; captura transcrita solo de Abigail |
 | Repositorio | Público, `main` al día, sin claves ni estados |
 | Documentación | README, diseño, pruebas, guía de uso, presentación y evidencias |
-| Bitácora | 7 jornadas, decisiones, errores, verificaciones y uso de IA |
+| Diapositivas | `presentacion/diapositivas.html`, 6 pantallas, listas para proyectar |
+| Bitácora | 8 jornadas, decisiones, errores, verificaciones y uso de IA |
 | Revisión del equipo | Pendiente de firmas |
 | Demo y video | Pendientes de ensayo y grabación |
 | Cierre | Congelar el 14/12, tag `v1.0` y entregar el 15/12 |
@@ -515,9 +534,10 @@ No piden capturas, video, tag ni firmas: eso es parte de nuestro control interno
 | Entorno reproducible | Sí (6 pts) | Que otra persona pueda ejecutarlo | Hecho (clon limpio y tres PC) |
 | Demostración y defensa | Sí (20 pts) | Mostrar el recorrido y responder | Pendiente de ensayo |
 | Comprensión compartida | Sí (10 pts) | Que todos expliquen cualquier artefacto | Pendiente de ensayo |
-| Capturas de terminal y n8n | No explícito | Evidencia visual complementaria | Parcial: capturas de Abigail transcritas; faltan n8n y Estela |
-| Probar el alta en cada PC | No explícito | Refuerza la reproducibilidad | Hecho en la PC de Abigail; falta Estela |
-| Modelo disponible con cada clave | Guía de inicio | Verificación del entorno | Verificado en la PC de Abigail; falta Estela |
+| Capturas de terminal y n8n | No explícito | Evidencia visual complementaria | Parcial: capturas de Abigail transcritas; faltan n8n y las otras dos |
+| Probar el alta en cada PC | No explícito | Refuerza la reproducibilidad | Hecho en las tres PC |
+| Modelo disponible con cada clave | Guía de inicio | Verificación del entorno | Verificado en las tres PC |
+| Diapositivas | No explícito | Apoyo visual de la exposición | Hecho: 6 pantallas en `presentacion/` |
 | Video de respaldo | No | Plan B si falla la demo | Recomendado |
 | Tag `v1.0` | No | Control interno de la entrega | Recomendado |
 | Firma de `revision-equipo.md` | No | Registro de revisión del equipo | Recomendado |

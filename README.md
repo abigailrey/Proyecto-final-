@@ -111,6 +111,7 @@ python processor.py --config config_prueba.json
 | [`docs/guia-uso.md`](docs/guia-uso.md) | Instalación, uso y problemas frecuentes |
 | [`docs/revision-equipo.md`](docs/revision-equipo.md) | Revisión y firma antes de la entrega |
 | [`presentacion/README.md`](presentacion/README.md) | Guion de la demostración |
+| [`presentacion/diapositivas.html`](presentacion/diapositivas.html) | Diapositivas para proyectar (6 pantallas) |
 
 ## Seguridad y uso de IA
 
