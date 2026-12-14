@@ -118,7 +118,8 @@ mostrar la clave).
 
 **Cierre 13/12.** En la reunión final dejamos todo listo, probamos en cada PC,
 armamos la presentación y recorrimos cada paso. No se harán más pruebas ni
-cambios: solo queda congelar el repositorio el 14/12 y entregar el 15/12.
+cambios: el repositorio se congeló el 14/12 con el tag `v1.0` y la entrega es el
+15/12.
 
 ## Relación con las tareas de la plataforma
 
