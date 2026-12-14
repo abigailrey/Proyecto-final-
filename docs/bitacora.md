@@ -520,7 +520,21 @@ Nos volvimos a reunir los tres y cerramos el trabajo del integrador.
 Las diapositivas quedaron también en PDF: `presentacion/diapositivas.pdf`,
 6 páginas en A4 horizontal.
 
-## 5. Estado al 13/12
+### 14/12 — Limpieza final y congelamiento
+
+Sacamos del repositorio lo que ya no aportaba a la entrega: la carpeta
+`plantillas/` del starter y el checklist interno `docs/revision-equipo.md`, que
+había quedado sin firmar y no es un requisito de la consigna. Los documentos
+oficiales del starter (`especificacion_tecnica.md`, `guia_de_inicio.md` y
+`criterios_evaluacion.md`) se conservan porque definen el contrato y la rúbrica.
+
+**Verificación final.** 23 pruebas OK, enlaces internos OK, sin claves ni
+estados versionados y sin archivos de relleno.
+
+**Cierre.** El repositorio queda congelado con el tag `v1.0`. No se suben más
+cambios: la entrega es el 15/12.
+
+## 5. Estado al 14/12
 
 | Artefacto | Estado |
 |---|---|
@@ -531,10 +545,10 @@ Las diapositivas quedaron también en PDF: `presentacion/diapositivas.pdf`,
 | Repositorio | Público, `main` al día, sin claves ni estados |
 | Documentación | README, diseño, pruebas, guía de uso, presentación y evidencias |
 | Diapositivas | `presentacion/diapositivas.html` y `diapositivas.pdf`, 6 pantallas |
-| Bitácora | 8 jornadas, decisiones, errores, verificaciones y uso de IA |
-| Revisión del equipo | Reunión final 13/12: todo dado por bueno; la firma es un control interno |
+| Bitácora | 9 jornadas, decisiones, errores, verificaciones y uso de IA |
+| Revisión del equipo | Hecha en la reunión final del 13/12 |
 | Demo y presentación | Recorrido de cada paso en la reunión final; sin más pruebas ni cambios |
-| Cierre | Congelar el 14/12, tag `v1.0` y entregar el 15/12 |
+| Cierre | Repositorio congelado con tag `v1.0`; entrega el 15/12 |
 
 ## 6. Qué pide la consigna y qué es recomendación nuestra
 
@@ -555,8 +569,7 @@ No piden capturas, video, tag ni firmas: eso es parte de nuestro control interno
 | Modelo disponible con cada clave | Guía de inicio | Verificación del entorno | Verificado en las tres PC |
 | Diapositivas | No explícito | Apoyo visual de la exposición | Hecho: 6 pantallas en HTML y PDF |
 | Video de respaldo | No | Plan B si falla la demo | Cerrado el 13/12: no se harán más pruebas ni cambios |
-| Tag `v1.0` | No | Control interno de la entrega | Recomendado |
-| Firma de `revision-equipo.md` | No | Registro de revisión del equipo | Recomendado |
+| Tag `v1.0` | No | Control interno de la entrega | Hecho el 14/12 |
 
 ## 7. Declaración de uso de IA
 

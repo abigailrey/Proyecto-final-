@@ -109,7 +109,6 @@ python processor.py --config config_prueba.json
 | [`docs/bitacora.md`](docs/bitacora.md) | Sesiones, errores, verificaciones y uso de IA |
 | [`docs/pruebas.md`](docs/pruebas.md) | Casos, resultados, incidencias y comparación |
 | [`docs/guia-uso.md`](docs/guia-uso.md) | Instalación, uso y problemas frecuentes |
-| [`docs/revision-equipo.md`](docs/revision-equipo.md) | Revisión y firma antes de la entrega |
 | [`presentacion/README.md`](presentacion/README.md) | Guion de la demostración |
 | [`presentacion/diapositivas.html`](presentacion/diapositivas.html) | Diapositivas para proyectar (6 pantallas) |
 | [`presentacion/diapositivas.pdf`](presentacion/diapositivas.pdf) | Las mismas diapositivas en PDF (6 páginas) |
